@@ -20,6 +20,13 @@
 			</item>
 			<item>
 				<title></title>
+				<link>/pelajaran/game_astro/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/pelajaran/game_astro/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;../&#34;&gt;Beranda&lt;/a&gt;&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;p&gt;Di tutorial sebelumnya kita sudah mempelajari banyak konsep di BASIK.&lt;br&gt;&#xA;Sekarang kita akan mencoba membuat sebuah game sederhana.&lt;/p&gt;&#xA;&lt;h3 id=&#34;1-gambaran-umum-proyek&#34;&gt;&lt;strong&gt;1. Gambaran Umum Proyek&lt;/strong&gt;&lt;/h3&gt;&#xA;&lt;p&gt;Kode ini merancang sebuah &lt;strong&gt;game interaktif sederhana&lt;/strong&gt;: pemain mengendalikan karakter &lt;strong&gt;astronot&lt;/strong&gt; yang bergerak mengikuti kursor &lt;em&gt;mouse&lt;/em&gt;. Di saat yang sama, sebuah &lt;strong&gt;bintang&lt;/strong&gt; meluncur dari kanan ke kiri. Tugas pemain adalah mengarahkan astronot untuk menyentuh bintang. Setiap kali terjadi benturan (tabrakan) antara astronot dan bintang, posisi bintang akan di-&lt;em&gt;reset&lt;/em&gt; kembali ke sisi kanan layar dengan ketinggian acak, dan skor pemain (&lt;em&gt;nilai&lt;/em&gt;) akan bertambah &lt;strong&gt;5 poin&lt;/strong&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title></title>
 				<link>/pelajaran/interaksi/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>/pelajaran/interaksi/</guid>

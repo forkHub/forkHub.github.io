@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.fbb9baf7573768d711cfbf22e52241a77d5a0e41c56f8fcbb94cf174300c76e3.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h1 id="panduan-belajar-membuat-gim-platformer-astronot-sederhana-dengan-basik">Panduan Belajar: Membuat Gim Platformer Astronot Sederhana dengan Basik</h1>
+<p>Selamat datang di panduan pembuatan gim 2D! Pada tutorial ini, kita akan belajar cara membangun sebuah gim <em>platformer</em> sederhana menggunakan <strong>Basik</strong>, sebuah <em>framework</em> pemrograman yang dirancang khusus agar pembuatan aplikasi visual dan gim menjadi mudah, seru, dan intuitif.</p>
+<p>Melalui proyek gim ini, kamu akan memandu seorang <strong>Astronot</strong> untuk bergerak ke kiri dan kanan, melompat melawan gravitasi, berdiri di atas balok halangan, serta mengumpulkan bintang ajaib yang berpindah tempat secara acak.</p>
+<p>Mari kita bedah dan bangun kodenya langkah demi langkah!</p>
+<hr>
+<h2 id="1-mengenal-konsep-utama-gim-platformer">1. Mengenal Konsep Utama Gim Platformer</h2>
+<p>Sebelum mengetik kode, mari kita gunakan pendekatan <strong>Dekomposisi</strong>—satu dari empat pilar <em>Computational Thinking</em>—dengan memecah sistem gim ini menjadi empat bagian utama yang lebih mudah dipahami:</p>
+<ol>
+<li><strong>Kanvas &amp; Objek Visual</strong>: Area panggung permainan tempat karakter astronot, halangan (kotak), dan bintang ditampilkan.</li>
+<li><strong>Sistem Fisika (Gravitasi &amp; Lompatan)</strong>: Gaya tarik ke bawah yang membuat astronot jatuh dan aturan agar astronot bisa mendarat di lantai atau di atas balok.</li>
+<li><strong>Kontrol Pemain (Keyboard Input)</strong>: Respons perintah saat pemain menekan tombol panah kiri, kanan, dan atas pada keyboard.</li>
+<li><strong>Interaksi &amp; Skor (Tabrakan Objek)</strong>: Deteksi saat astronot menyentuh bintang sehingga posisi bintang berpindah ke lokasi baru.</li>
+</ol>
+<hr>
+<h2 id="2-langkah-1-membuka-kanvas-dan-menyiapkan-variabel-fisika">2. Langkah 1: Membuka Kanvas dan Menyiapkan Variabel Fisika</h2>
+<p>Setiap gim membutuhkan &ldquo;panggung&rdquo; untuk tampil dan variabel untuk menyimpan keadaan (<em>state</em>) permainan.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>(<span style="color:#ae81ff">320</span>, <span style="color:#ae81ff">240</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">velX</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">accY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>;
+</span></span></code></pre></div><h3 id="penjelasan-kode">Penjelasan Kode:</h3>
+<ul>
+<li><strong><code>mulai(320, 240);</code></strong>: Perintah awal dalam Basik untuk membuat kanvas permainan berukuran lebar 320 piksel dan tinggi 240 piksel. Angka <code>(0,0)</code> berada di pojok kiri-atas kanvas, sedangkan <code>(320, 240)</code> berada di pojok kanan-bawah.</li>
+<li><strong><code>let velY = 0;</code></strong>: Singkatan dari <em>Velocity Y</em> (kecepatan vertikal/ke atas-bawah). Nilai positif berarti bergerak turun ke bawah, sedangkan nilai negatif berarti bergerak naik ke atas.</li>
+<li><strong><code>let velX = 2;</code></strong>: Kecepatan mendatar (horizontal) astronot saat bergerak ke kanan atau kiri sebesar 2 piksel per <em>frame</em>.</li>
+<li><strong><code>let diLantai = false;</code></strong>: Variabel sakelar (<em>boolean</em>) untuk mencatat apakah astronot sedang menyentuh permukaan pijakan atau sedang melayang di udara.</li>
+<li><strong><code>let accY = 0.1;</code></strong>: Singkatan dari <em>Acceleration Y</em> (percepatan gravitasi). Angka <code>0.1</code> akan terus menambah kecepatan jatuh astronot secara konstan, menirukan efek tarik gravitasi di dunia nyata.</li>
+</ul>
+<hr>
+<h2 id="3-langkah-2-memuat-objek-gambar-sprite">3. Langkah 2: Memuat Objek Gambar (Sprite)</h2>
+<p>Agar gim terlihat menarik, kita memuat gambar luar (<em>asset</em>) seperti karakter astronot, kotak halangan, dan bintang.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bintang</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bintang.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">astro</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;astronot.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">halangan</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;kotak.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">halangan</span>, <span style="color:#ae81ff">48</span>, <span style="color:#ae81ff">48</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">halangan</span>, <span style="color:#ae81ff">160</span>, <span style="color:#ae81ff">190</span>);
+</span></span></code></pre></div><h3 id="analogi--penjelasan-fitur-basik">Analogi &amp; Penjelasan Fitur Basik:</h3>
+<p>Bayangkan perintah <code>muatGambar()</code> seperti mengambil mainan cetakan dari kotak penyimpanan, sedangkan <code>ukuranGambar()</code> dan <code>posisiGambar()</code> seperti mengatur besar kecil serta lokasi mainan tersebut di atas meja panggung.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">Nama Objek</th>
+					<th style="text-align: left">Ukuran (Panjang x Lebar)</th>
+					<th style="text-align: left">Posisi Awal (X, Y)</th>
+					<th style="text-align: left">Peran dalam Gim</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong><code>bintang</code></strong></td>
+					<td style="text-align: left">32 x 32 piksel</td>
+					<td style="text-align: left">X = 0 (default), Y = 100</td>
+					<td style="text-align: left">Item target yang harus dikumpulkan astronot.</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong><code>astro</code></strong></td>
+					<td style="text-align: left">32 x 32 piksel</td>
+					<td style="text-align: left">X = 32, Y = 32</td>
+					<td style="text-align: left">Karakter utama yang dikendalikan oleh pemain.</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong><code>halangan</code></strong></td>
+					<td style="text-align: left">48 x 48 piksel</td>
+					<td style="text-align: left">X = 160, Y = 190</td>
+					<td style="text-align: left">Balok rintangan yang bisa dipijak atau menghalangi jalan.</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="4-langkah-3-menghidupkan-gim-dengan-fungsi-update">4. Langkah 3: Menghidupkan Gim dengan Fungsi <code>update()</code></h2>
+<p>Dalam framework Basik, fungsi <code>update()</code> adalah <strong>jantung permainan</strong> (<em>game loop</em>). Basik akan secara otomatis memanggil fungsi ini berulang-ulang puluhan kali dalam satu detik (biasanya 60 <em>frame</em> per detik).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Seluruh logika gerakan, tabrakan, dan gambar dijalankan di dalam sini!
+</span></span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Setiap kali <code>update()</code> berjalan, gim akan melakukan tiga hal berurutan:</p>
+<ol>
+<li>Memperbarui koordinat posisi karakter (berdasarkan gravitasi dan input tombol).</li>
+<li>Mengecek apakah terjadi tabrakan antar-objek.</li>
+<li>Membersihkan dan menggambar ulang semua elemen visual di posisi yang baru.</li>
+</ol>
+<hr>
+<h2 id="5-langkah-4-logika-gravitasi-dan-mendarat-di-lantai">5. Langkah 4: Logika Gravitasi dan Mendarat di Lantai</h2>
+<p>Di bagian awal fungsi <code>update()</code>, kita menerapkan hukum fisika gravitasi dan batas bawah kanvas.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">velY</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">accY</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">batasi</span>(<span style="color:#a6e22e">velY</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">31</span>, <span style="color:#ae81ff">31</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">velY</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">240</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">240</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="cara-kerja-logika-fisika">Cara Kerja Logika Fisika:</h3>
+<ol>
+<li><strong>Penambahan Gravitasi</strong>: <code>velY += accY;</code> menambah kecepatan jatuh astronot sebesar <code>0.1</code> setiap <em>frame</em>.</li>
+<li><strong>Pembatasan Kecepatan Maksimal</strong>: Perintah <code>batasi(velY, -31, 31)</code> bertindak seperti &ldquo;rem pengaman&rdquo; agar kecepatan jatuh atau melompat astronot tidak melampaui batas ekstrim (±31 piksel) yang bisa menembus dinding kanvas.</li>
+<li><strong>Mengecek Saat Jatuh (<code>velY &gt; 0</code>)</strong>:
+<ul>
+<li><strong>Batas Dasar Kanvas</strong>: Karena tinggi kanvas adalah 240 piksel dan tinggi astronot 32 piksel, posisi kaki astronot berada pada <code>astro.y + 32</code>. Jika nilainya melebihi 240, astronot telah menyentuh tanah. Kita kunci posisinya di <code>astro.y = 240 - 32</code> (yaitu Y = 208) dan tandai <code>diLantai = true</code>.</li>
+<li><strong>Menjajaki Halangan Balok</strong>: Jika astronot jatuh dari atas dan menabrak balok halangan (<code>gambarTabrakan(astro, halangan)</code>), astronot akan hinggap di atas balok tersebut (<code>astro.y = halangan.y - 32</code>) dan status mendarat aktif (<code>diLantai = true</code>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="6-langkah-5-kontrol-gerak-kanan-kiri-dan-dinding-halangan">6. Langkah 5: Kontrol Gerak Kanan-Kiri dan Dinding Halangan</h2>
+<p>Selanjutnya, kita menambahkan kemampuan menggerakkan astronot ke kanan dan kiri menggunakan tombol panah keyboard.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowRight&#34;</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">velX</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">320</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">320</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowLeft&#34;</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-=</span> <span style="color:#a6e22e">velX</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">48</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="mekanisme-kontrol--batas-sisi">Mekanisme Kontrol &amp; Batas Sisi:</h3>
+<ul>
+<li><strong><code>tombolDitahan(&quot;ArrowRight&quot;)</code></strong>: Mengecek apakah tombol panah kanan sedang ditekan. Jika ya, koordinat X astronot bertambah sebanyak <code>velX</code> (2 piksel).
+<ul>
+<li><strong>Batas Kanan Layar</strong>: Jika <code>astro.x + 32 &gt; 320</code>, posisinya ditahan di <code>320 - 32</code> (288 piksel) agar tidak keluar layar.</li>
+<li><strong>Tabrakan Kiri Balok</strong>: Jika astronot menabrak kotak dari sisi kiri, posisinya dikunci tepat di batas kiri balok (<code>halangan.x - 32</code>).</li>
+</ul>
+</li>
+<li><strong><code>tombolDitahan(&quot;ArrowLeft&quot;)</code></strong>: Mengecek panah kiri. Koordinat X berkurang sebesar <code>velX</code>.
+<ul>
+<li><strong>Batas Kiri Layar</strong>: Jika <code>astro.x &lt; 0</code>, posisinya ditahan di <code>0</code>.</li>
+<li><strong>Tabrakan Kanan Balok</strong>: Jika astronot menabrak kotak dari sisi kanan, posisinya dikunci tepat di batas kanan balok (<code>halangan.x + 48</code> karena lebar kotak adalah 48 piksel).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="7-langkah-6-mekanik-melompat-dan-mengumpulkan-bintang">7. Langkah 6: Mekanik Melompat dan Mengumpulkan Bintang</h2>
+<p>Gim tidak akan seru tanpa kemampuan melompat dan tujuan aksi (<em>goal</em>)!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#39;ArrowUp&#39;</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">diLantai</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">velY</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">bintang</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">acak</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">300</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="penjelasan-logika">Penjelasan Logika:</h3>
+<ol>
+<li><strong>Lompatan Bertahap</strong>: Saat panah atas ditekan (<code>ArrowUp</code>), kita cek apakah astronot sedang berada di lantai (<code>diLantai == true</code>). Jika ya, kita berikan impuls dorongan ke atas berupa nilai negatif <code>velY = -4</code>. Karena <code>velY</code> bernilai negatif, astronot akan meluncur ke atas sebelum akhirnya gravitasi <code>accY</code> memperlambat dan menariknya kembali ke bawah.</li>
+<li><strong>Koleksi Bintang Ajaib</strong>: Fungsi <code>gambarTabrakan(astro, bintang)</code> memeriksa apakah area astronot bersentuhan dengan bintang. Jika bersentuhan, perintah <code>bintang.x = acak(0, 300);</code> akan serta-merta memindahkan lokasi X bintang ke angka acak antara 0 hingga 300 piksel, seolah-olah bintang menghilang dan muncul kembali di tempat baru!</li>
+</ol>
+<hr>
+<h2 id="8-langkah-7-membersihkan-layar-dan-mencetak-gambar-rendering">8. Langkah 7: Membersihkan Layar dan Mencetak Gambar (Rendering)</h2>
+<p>Di bagian akhir fungsi <code>update()</code>, kita harus menampilkan posisi terbaru dari seluruh objek ke atas kanvas.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">astro</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">halangan</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>);
+</span></span></code></pre></div><h3 id="analogi-stempel-dan-bersihkan-layar">Analogi <em>Stempel</em> dan <em>Bersihkan Layar</em>:</h3>
+<ul>
+<li><strong><code>bl();</code></strong>: Singkatan dari <code>bersihkanLayar()</code>. Analoginya seperti menghapus papan tulis dengan kain lap hingga bersih sebelum kita menggambar adegan frame berikutnya. Jika kita lupa memanggil <code>bl()</code>, gambar astronot dari frame sebelumnya akan tertinggal dan meninggalkan jejak garis panjang di layar!</li>
+<li><strong><code>stempel(objek)</code></strong>: Berfungsi mencetak objek gambar ke layar sesuai koordinat <code>x</code> dan <code>y</code> yang sudah diperbarui. Bayangkan seperti membubuhkan cap stempel tinta ke kertas tepat di posisi objek berada.</li>
+</ul>
+<hr>
+<h2 id="9-kode-utuh-dan-tantangan-eksperimen-mandiri">9. Kode Utuh dan Tantangan Eksperimen Mandiri</h2>
+<p>Berikut adalah penulisan skrip lengkap dari gim platformer astronot kita:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// 1. Inisialisasi Kanvas &amp; Variabel Fisika
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>(<span style="color:#ae81ff">320</span>, <span style="color:#ae81ff">240</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">velX</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">accY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 2. Memuat Objek Gambar
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bintang</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bintang.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">astro</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;astronot.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">halangan</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;kotak.png&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">halangan</span>, <span style="color:#ae81ff">48</span>, <span style="color:#ae81ff">48</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">halangan</span>, <span style="color:#ae81ff">160</span>, <span style="color:#ae81ff">190</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 3. Game Loop Utama
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Penerapan Gravitasi
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">velY</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">accY</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">batasi</span>(<span style="color:#a6e22e">velY</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">31</span>, <span style="color:#ae81ff">31</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pengecekan Mendarat
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">velY</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Landasan Lantai Bawah
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">240</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">240</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Landasan Atas Balok Halangan
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Gerak Kanan
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowRight&#34;</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">velX</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">320</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">320</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Gerak Kiri
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowLeft&#34;</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-=</span> <span style="color:#a6e22e">velX</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>))
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">48</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Melompat
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#39;ArrowUp&#39;</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">diLantai</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">velY</span>;
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>;
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Mengambil Bintang
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">bintang</span>)) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">acak</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">300</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Rendering / Menampilkan ke Layar
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">astro</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">halangan</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="-tantangan-eksperimen-mandiri-hands-on-challenge">🌟 Tantangan Eksperimen Mandiri (<em>Hands-On Challenge</em>)</h3>
+<p>Koding akan terasa lebih menyenangkan jika kamu berani mencoba hal baru! Cobalah lakukan modifikasi kecil pada kode di atas dan amati hasilnya:</p>
+<ol>
+<li><strong>Ubah Gravitasi Bulan vs Bumi</strong>: Coba ubah nilai <code>accY = 0.1</code> menjadi <code>accY = 0.05</code> (gravitasi ringan seperti di Bulan) atau <code>accY = 0.3</code> (gravitasi berat). Bagaimana rasanya pergerakan jatuh astronot?</li>
+<li><strong>Lompatan Super</strong>: Ubah kekuatan lompatan <code>velY = -4</code> pada bagian <code>ArrowUp</code> menjadi <code>velY = -7</code>. Seberapa tinggi astronot bisa melompat sekarang?</li>
+<li><strong>Pindahkan Posisi Bintang ke Atas Balok</strong>: Ubah nilai <code>bintang.y = 100</code> menjadi <code>bintang.y = 150</code> agar bintang melayang tepat di atas balok halangan!</li>
+</ol>
+
+
+	</div>
+</body>
+
+</html>

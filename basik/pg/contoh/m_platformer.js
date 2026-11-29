@@ -1,120 +1,74 @@
 mulai(320, 240);
 
-let char;
 let velY = 0;
 let velX = 2;
 let diLantai = false;
 let accY = 0.1;
-let ubinAr = [];
-let ubinTertabrak;
-let data;
 
-char = muatGambar("bulan.png");
-char.x = 32;
-char.y = 32;
-char.lebar = 32;
-char.panjang = 32;
-data = [
-	"1111111111",
-	"1        1",
-	"1        1",
-	"1   1    1",
-	"1   11   1",
-	"1    11  1",
-	"1        1",
-	"1111111111",
-];
+let bintang = muatGambar("bintang.png");
+ukuranGambar(bintang, 32, 32);
+bintang.y = 100;
 
-for (let baris = 0; baris < data.length; baris++) {
-	for (let kolom = 0; kolom < data[baris].length; kolom++) {
-		if (data[baris].charAt(kolom) != ' ') {
-			let t = muatGambar("kotak.png");
-			t.frameW = 32;
-			t.frameH = 32;
-			t.width = 32;
-			t.height = 32;
-			t.x = kolom * 32;
-			t.y = baris * 32;
-			ubinAr.push(t);
-		}
-	}
-}
+let astro = muatGambar("astronot.png");
+posisiGambar(astro, 32, 32);
+ukuranGambar(astro, 32, 32);
 
-
-function keyboardDitekan() {
-	if (tombolDitahan('ArrowUp')) {
-		if (diLantai) {
-			velY = -4;
-			char.y += velY;
-			checkAtas();
-			diLantai = false;
-		}
-	}
-}
+let halangan = muatGambar("kotak.png");
+ukuranGambar(halangan, 48, 48);
+posisiGambar(halangan, 160, 190);
 
 function update() {
 	velY += accY;
-	char.y += clamp(velY, -31, 31);
+	astro.y += batasi(velY, -31, 31);
+
 	if (velY > 0) {
 		diLantai = false;
-		checkUbin();
-		if (ubinTertabrak) {
-			char.y = ubinTertabrak.y - 32;
+
+		if (astro.y + 32 > 240) {
+			diLantai = true;
+			velY = 1;
+			astro.y = 240 - 32;
+		}
+
+		if (!diLantai && gambarTabrakan(astro, halangan)) {
+			astro.y = halangan.y - 32;
 			velY = 1;
 			diLantai = true;
 		}
 	}
-	else {
-		checkAtas();
-	}
+
 	if (tombolDitahan("ArrowRight")) {
-		char.x += velX;
-		if (checkUbin()) {
-			char.x = ubinTertabrak.x - 32;
+		astro.x += velX;
+
+		if (astro.x + 32 > 320) astro.x = 320 - 32;
+
+		if (gambarTabrakan(astro, halangan)) {
+			astro.x = halangan.x - 32;
 		}
 	}
+  
 	if (tombolDitahan("ArrowLeft")) {
-		char.x -= velX;
-		if (checkUbin())
-			char.x = ubinTertabrak.x + 32;
-	}
-	bl();
-	ubinAr.forEach((tile) => {
-		stempel(tile);
-	});
-	stempel(char);
-	debug();
-}
+		astro.x -= velX;
+		if (astro.x < 0) astro.x = 0;
 
-function checkAtas() {
-	if (checkUbin()) {
-		char.y = ubinTertabrak.y + 32;
-		velY = 1;
+		if (gambarTabrakan(astro, halangan))
+			astro.x = halangan.x + 48;
 	}
-}
 
-function checkUbin() {
-	ubinTertabrak = null;
-	for (let i = 0; i < ubinAr.length; i++) {
-		if (gambarTabrakan(char, ubinAr[i])) {
-			ubinTertabrak = ubinAr[i];
-			return true;
+	if (tombolDitahan('ArrowUp')) {
+		if (diLantai) {
+			velY = -4;
+			astro.y += velY;
+			diLantai = false;
 		}
 	}
-	return false;
-}
 
-function debug() {
-}
+	if (gambarTabrakan(astro, bintang)) {
+		bintang.x = acak(0, 300);
+	}
 
-function posGrid(x) {
-	return Math.floor(x / 32);
-}
-
-function clamp(n, min, max) {
-	if (n < min)
-		return min;
-	if (n > max)
-		return max;
-	return n;
+	bl();
+	stempel(astro);
+	stempel(halangan);
+	stempel(bintang);
 }

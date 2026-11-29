@@ -2364,6 +2364,13 @@ function acak(a = 0, b = 100) {
     const max = Math.floor(Math.max(a, b));
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+function batasi(n = 0, min = 0, max = 100) {
+    if (n < min)
+        return min;
+    if (n > max)
+        return max;
+    return n;
+}
 function muatGambar(url) {
     return Ip.Muat(url);
 }

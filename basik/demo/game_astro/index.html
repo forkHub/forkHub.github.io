@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.fbb9baf7573768d711cfbf22e52241a77d5a0e41c56f8fcbb94cf174300c76e3.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<hr>
+<p>Di tutorial sebelumnya kita sudah mempelajari banyak konsep di BASIK.<br>
+Sekarang kita akan mencoba membuat sebuah game sederhana.</p>
+<h3 id="1-gambaran-umum-proyek"><strong>1. Gambaran Umum Proyek</strong></h3>
+<p>Kode ini merancang sebuah <strong>game interaktif sederhana</strong>: pemain mengendalikan karakter <strong>astronot</strong> yang bergerak mengikuti kursor <em>mouse</em>. Di saat yang sama, sebuah <strong>bintang</strong> meluncur dari kanan ke kiri. Tugas pemain adalah mengarahkan astronot untuk menyentuh bintang. Setiap kali terjadi benturan (tabrakan) antara astronot dan bintang, posisi bintang akan di-<em>reset</em> kembali ke sisi kanan layar dengan ketinggian acak, dan skor pemain (<em>nilai</em>) akan bertambah <strong>5 poin</strong>.</p>
+<hr>
+<h3 id="2-penjelasan-lengkap-langkah-demi-langkah"><strong>2. Penjelasan Lengkap Langkah demi Langkah</strong></h3>
+<h4 id="langkah-1-inisialisasi-dan-pemuatan-aset-utama"><strong>Langkah 1: Inisialisasi dan Pemuatan Aset Utama</strong></h4>
+<p>Di bagian awal program, dilakukan persiapan aplikasi dan pembentukan variabel dasar sebelum <em>looping</em> game berjalan:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">astro</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;astronot&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bintang</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bintang&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">nilai</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">warnaGaris</span>(<span style="color:#ae81ff">210</span>);
+</span></span></code></pre></div><ul>
+<li><strong><code>mulai();</code></strong>: Perintah wajib awal untuk menjalankan aplikasi berbasis kanvas di platform BASIK.</li>
+<li><strong><code>let astro = muatGambar(&quot;astronot&quot;);</code></strong>: Memuat aset gambar astronot dari folder <em>asset</em> dan menyimpannya ke dalam objek <code>astro</code> agar properti seperti posisi <code>x</code> dan <code>y</code> dapat dimodifikasi.</li>
+<li><strong><code>let bintang = muatGambar(&quot;bintang&quot;);</code></strong>: Memuat aset gambar bintang ke dalam objek <code>bintang</code>.</li>
+<li><strong><code>let nilai = 0;</code></strong>: Membuat variabel penampung skor awal pemain dengan nilai <code>0</code>.</li>
+<li><strong><code>warnaGaris(210);</code></strong>: Mengeset indeks warna garis yang digunakan untuk elemen visual pada kanvas. Ini akan menentukan warna teks yang akan kita pakai. Kita menggunakan warna kuning yang mencolok agar tulisan bisa dibedakan dengan jelas dari background.</li>
+</ul>
+<hr>
+<h4 id="langkah-2-pergerakan-kontrol-karakter-utama"><strong>Langkah 2: Pergerakan Kontrol Karakter Utama</strong></h4>
+<p>Fungsi <code>update()</code> di BASIK dijalankan secara terus-menerus (<em>frame by frame</em>) untuk memproses logika animasi dan masukan pengguna:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">mouseX</span>();
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">mouseY</span>();
+</span></span></code></pre></div><ul>
+<li><strong><code>astro.x = mouseX();</code></strong> dan <strong><code>astro.y = mouseY();</code></strong>: Mengaitkan posisi koordinat horizontal (<code>x</code>) dan vertikal (<code>y</code>) dari objek astronot agar selalu berada di posisi kursor <em>mouse</em> pengguna. Karakter astronot akan bergerak secara instan mengikuti pergerakan <em>mouse</em>.</li>
+</ul>
+<hr>
+<h4 id="langkah-3-logika-pergerakan-dan"><strong>Langkah 3: Logika Pergerakan dan <em>Respawn</em> Bintang</strong></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>  <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-=</span> <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">800</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">acak</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">500</span>);
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><ul>
+<li><strong><code>bintang.x -= 4;</code></strong>: Mengurangi koordinat <code>x</code> objek bintang sebanyak 4 piksel pada setiap <em>frame</em>, sehingga bintang tampak bergerak meluncur ke arah kiri.</li>
+<li><strong><code>if (bintang.x &lt; 0)</code></strong>: Kondisi untuk mengecek apakah bintang sudah melewati batas paling kiri layar (koordinat <code>x &lt; 0</code>).</li>
+<li><strong><code>bintang.x = 800; bintang.y = acak(0, 500);</code></strong>: Jika bintang keluar layar di sebelah kiri, posisinya dikembalikan ke batas kanan layar (<code>x = 800</code>) dan koordinat vertikalnya (<code>y</code>) diacak antara kisaran <code>0</code> hingga <code>500</code> piksel.</li>
+</ul>
+<hr>
+<h4 id="langkah-4-deteksi-tabrakan-dan-penambahan-poin"><strong>Langkah 4: Deteksi Tabrakan dan Penambahan Poin</strong></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">bintang</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">800</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">acak</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">500</span>);    
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">nilai</span> <span style="color:#f92672">+=</span> <span style="color:#ae81ff">5</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span></code></pre></div><ul>
+<li><strong><code>gambarTabrakan(astro, bintang)</code></strong>: Fungsi bawaan BASIK yang mengecek apakah area batas (<em>bounding box</em>) dari objek <code>astro</code> dan <code>bintang</code> saling bertabrakan/bersentuhan.</li>
+<li><strong>Proses saat bertabrakan</strong>: Jika bernilai <code>true</code>, posisi bintang langsung di-<em>reset</em> kembali ke koordinat <code>x = 800</code> dengan <code>y</code> acak, serta skor pemain bertambah <strong>5 poin</strong> (<code>nilai += 5</code>).</li>
+</ul>
+<hr>
+<h4 id="langkah-5-rendering-visual-ke-layar"><strong>Langkah 5: Rendering Visual ke Layar</strong></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>  <span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stempel</span>(<span style="color:#e6db74">&#34;bg_bintang&#34;</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">astro</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>);
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;nilai: &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">nilai</span>, <span style="color:#ae81ff">350</span>, <span style="color:#ae81ff">40</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><strong><code>bl();</code></strong>: Singkatan dari perintah <code>bersihkanLayar()</code>, berfungsi menghapus tampilan sisa dari <em>frame</em> sebelumnya agar gambar tidak meninggalkan jejak visual.</li>
+<li><strong><code>stempel(&quot;bg_bintang&quot;);</code></strong>: Menampilkan gambar latar belakang (<em>background</em>) ruangan angkasa bernama <code>&quot;bg_bintang&quot;</code>.</li>
+<li><strong><code>stempel(astro);</code></strong> &amp; <strong><code>stempel(bintang);</code></strong>: Menampilkan objek gambar astronot dan bintang sesuai koordinat <code>x</code> dan <code>y</code> terbarunya.</li>
+<li><strong><code>tulis(&quot;nilai: &quot; + nilai, 350, 40);</code></strong>: Menampilkan teks papan skor di posisi koordinat <code>x = 350</code> dan <code>y = 40</code>.</li>
+</ul>
+<hr>
+<h3 id="3-penerapan-berpikir-komputasional-computational-thinking"><strong>3. Penerapan Berpikir Komputasional (Computational Thinking)</strong></h3>
+<p>Pengembangan skrip ini melatih empat pilar berpikir komputasional:</p>
+<ol>
+<li><strong>Dekomposisi</strong>: Memecah pembuatan game menjadi sub-masalah kecil: penyiapan aset, pergerakan pemain via <em>mouse</em>, pergerakan otomatis musuh/bintang, deteksi tabrakan, dan pembaruan visual skor.</li>
+<li><strong>Pengenalan Pola</strong>: Mengidentifikasi bahwa pembaruan posisi bintang saat melebihi batas layar memiliki pola yang sama dengan saat bintang tertangkap oleh astronot.</li>
+<li><strong>Abstraksi</strong>: Menggunakan fungsi <em>bounding box</em> otomatis <code>gambarTabrakan()</code> tanpa perlu menghitung rumus trigonometri atau jarak piksel secara manual.</li>
+<li><strong>Perancangan Algoritma</strong>: Menyusun alur eksekusi sekuensial dan terstruktur dalam fungsi <code>update()</code> (input → update posisi → deteksi kondisi → <em>render</em> visual).</li>
+</ol>
+<hr>
+<h3 id="4-tantangan-eksperimen-mandiri-hands-on-challenge"><strong>4. Tantangan Eksperimen Mandiri (Hands-On Challenge)</strong></h3>
+<p>Untuk memperdalam pemahaman, cobalah melakukan modifikasi kecil pada kode tersebut:</p>
+<ol>
+<li><strong>Ubah Kecepatan Bintang</strong>: Ubah <code>bintang.x -= 4;</code> menjadi <code>bintang.x -= 8;</code> dan perhatikan bagaimana tingkat kesulitan game bertambah.</li>
+<li><strong>Ubah Bobot Skor</strong>: Ubah <code>nilai += 5;</code> menjadi <code>nilai += 10;</code> saat terjadi tabrakan.</li>
+<li><strong>Tambah Kondisi Menang</strong>: Tambahkan perintah kondisi <code>if (nilai &gt;= 50)</code> di dalam fungsi <code>update()</code> untuk menampilkan teks <code>&quot;Kamu Menang!&quot;</code> menggunakan fungsi <code>tulis()</code>.</li>
+</ol>
+<hr>
+
+
+	</div>
+</body>
+
+</html>
