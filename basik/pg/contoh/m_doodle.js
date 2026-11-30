@@ -7,7 +7,6 @@ tulis("Drag pelan-pelan untuk menggambar", 10, 20);
 
 function update() {
 	if (mouseDitahan()) {
-		posisiGambar(brush, mouseX(), mouseY());
-		stempel(brush);
+		stempel(brush, mouseX(), mouseY());
 	}
 }

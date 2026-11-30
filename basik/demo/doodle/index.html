@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.fbb9baf7573768d711cfbf22e52241a77d5a0e41c56f8fcbb94cf174300c76e3.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h1 id="tutorial-basik-membuat-aplikasi-kanvas-menggambar-interaktif-">Tutorial Basik: Membuat Aplikasi Kanvas Menggambar Interaktif 🎨</h1>
+<p>Tutorial ini menjelaskan cara membuat aplikasi menggambar sederhana menggunakan <strong>BASIK</strong>. Aplikasi ini memungkinkan pengguna melukis di layar cukup dengan mengklik dan menyeret (<em>drag</em>) mouse.</p>
+<hr>
+<h3 id="-apa-yang-akan-kita-buat-quick-win">🚀 Apa yang Akan Kita Buat? (<em>Quick Win</em>)</h3>
+<p>Hanya dengan beberapa baris kode, kita akan membuat aplikasi kanvas digital tempat pengguna bisa menggerakkan kursor sambil menahan tombol mouse untuk menempelkan jejak gambar kuas secara terus-menerus.</p>
+<p>Berikut kode lengkapnya:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">brush</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;brush&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">brush</span>, <span style="color:#ae81ff">8</span>, <span style="color:#ae81ff">8</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Drag pelan-pelan untuk menggambar&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">mouseDitahan</span>()) {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">brush</span>, <span style="color:#a6e22e">mouseX</span>(), <span style="color:#a6e22e">mouseY</span>());
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="-bedah-kode-langkah-demi-langkah">🔍 Bedah Kode Langkah demi Langkah</h3>
+<p>Mari kita bedah alur logika kode ini menjadi 3 bagian utama:</p>
+<h4 id="1-persiapan-kanvas-dan-kuas-inisialisasi">1. Persiapan Kanvas dan Kuas (Inisialisasi)</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">brush</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;brush&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">brush</span>, <span style="color:#ae81ff">8</span>, <span style="color:#ae81ff">8</span>);
+</span></span></code></pre></div><ul>
+<li><strong><code>mulai()</code></strong>: Perintah wajib untuk menginisialisasi aplikasi Basik dan secara otomatis menyiapkan kanvas layar. Analogi sederhananya: ini seperti menggelar kertas kanvas bersih sebelum mulai melukis.</li>
+<li><strong><code>let brush = muatGambar(&quot;brush&quot;)</code></strong>: Memuat berkas gambar bernamakan <code>&quot;brush&quot;</code> dari folder aset dan menyimpannya ke dalam variabel <code>brush</code>. Dengan memuat gambar sebagai objek, kita memperoleh kontrol lebih atas propertinya (seperti ukuran, rotasi, atau titik pusat).</li>
+<li><strong><code>pusatGambar(brush, 8, 8)</code></strong>: Mengatur titik pusat (<em>anchor/pivot point</em>) objek gambar <code>brush</code> ke koordinat (8, 8). Jika gambar kuas berukuran 16x16 piksel, menentukan titik pusat di (8, 8) memastikan bahwa titik tengah gambar berada tepat di posisi kursor mouse.</li>
+</ul>
+<hr>
+<h4 id="2-menampilkan-petunjuk-teks">2. Menampilkan Petunjuk Teks</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Drag pelan-pelan untuk menggambar&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);
+</span></span></code></pre></div><ul>
+<li><strong><code>tulis(&quot;...&quot;, 10, 20)</code></strong>: Menampilkan pesan teks instruksi di layar pada posisi koordinat X = 10 dan Y = 20. Ini memberikan panduan langsung kepada pengguna tentang cara berinteraksi dengan aplikasi.</li>
+</ul>
+<hr>
+<h4 id="3-logika-menggambar-interaktif-loop-utama">3. Logika Menggambar Interaktif (<em>Loop Utama</em>)</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">mouseDitahan</span>()) {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">brush</span>, <span style="color:#a6e22e">mouseX</span>(), <span style="color:#a6e22e">mouseY</span>());
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><strong><code>function update()</code></strong>: Fungsi bawaan Basik yang dipanggil secara otomatis secara terus-menerus setiap kali layar aplikasi diperbarui (<em>game loop</em>).</li>
+<li><strong><code>if (mouseDitahan())</code></strong>: Fungsi input untuk mengecek apakah tombol mouse sedang ditahan oleh pengguna. Kondisi ini bernilai <code>true</code> saat mouse ditekan.</li>
+<li><strong><code>stempel(brush, mouseX(), mouseY())</code></strong>: Ketika tombol mouse sedang ditahan, perintah ini menempelkan cetakan objek <code>brush</code> ke layar tepat di koordinat X (<code>mouseX()</code>) dan koordinat Y (<code>mouseY()</code>) dari posisi mouse saat itu.</li>
+<li><strong>Analogi</strong>: Logika ini bekerja mirip seperti stempel tinta fisik yang ditekan berulang kali dengan sangat cepat mengikuti arah gerakan tanganmu.</li>
+</ul>
+<hr>
+<h3 id="-tantangan-eksplorasi-hands-on-challenge">💡 Tantangan Eksplorasi (<em>Hands-on Challenge</em>)</h3>
+<p>Cobalah beberapa ide eksperimen berikut untuk melatih pemahamanmu:</p>
+<ol>
+<li><strong>Ganti Teks Instruksi</strong>: Ubah isi kalimat di dalam perintah <code>tulis()</code> dengan petunjuk buatanmu sendiri.</li>
+<li><strong>Fitur Hapus Kanvas</strong>: Tambahkan pemanggilan fungsi <code>bersihkanLayar()</code> atau <code>bl()</code> ketika event tombol keyboard tertentu ditekan agar kanvas bisa dikosongkan kembali.</li>
+</ol>
+<hr>
+<h3 id="-tips-debugging--mengatasi-error">🛠️ Tips <em>Debugging</em> &amp; Mengatasi Error</h3>
+<p>Jika kode tidak berjalan sesuai harapan, ingatlah bahwa pesan kesalahan (<em>error</em>) bukanlah tanda kegagalan, melainkan petunjuk untuk mendiagnosis masalah:</p>
+<ul>
+<li><strong>Gambar Tidak Muncul?</strong> Pastikan berkas gambar dengan nama <code>&quot;brush&quot;</code> atau <code>&quot;brush.png&quot;</code> sudah tersedia di dalam folder aset aplikasi.</li>
+<li><strong>Perhatikan Huruf Besar/Kecil (<em>Case-Sensitivity</em>)</strong>: Pastikan nama fungsi ditulis dengan benar, seperti <code>mouseDitahan()</code>, <code>mouseX()</code>, dan <code>mouseY()</code>.</li>
+</ul>
+<hr>
+
+
+	</div>
+</body>
+
+</html>

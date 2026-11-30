@@ -43,6 +43,13 @@
 			</item>
 			<item>
 				<title></title>
+				<link>/demo/doodle/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/demo/doodle/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;./&#34;&gt;Beranda&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;tutorial-basik-membuat-aplikasi-kanvas-menggambar-interaktif-&#34;&gt;Tutorial Basik: Membuat Aplikasi Kanvas Menggambar Interaktif 🎨&lt;/h1&gt;&#xA;&lt;p&gt;Tutorial ini menjelaskan cara membuat aplikasi menggambar sederhana menggunakan &lt;strong&gt;BASIK&lt;/strong&gt;. Aplikasi ini memungkinkan pengguna melukis di layar cukup dengan mengklik dan menyeret (&lt;em&gt;drag&lt;/em&gt;) mouse.&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h3 id=&#34;-apa-yang-akan-kita-buat-quick-win&#34;&gt;🚀 Apa yang Akan Kita Buat? (&lt;em&gt;Quick Win&lt;/em&gt;)&lt;/h3&gt;&#xA;&lt;p&gt;Hanya dengan beberapa baris kode, kita akan membuat aplikasi kanvas digital tempat pengguna bisa menggerakkan kursor sambil menahan tombol mouse untuk menempelkan jejak gambar kuas secara terus-menerus.&lt;/p&gt;&#xA;&lt;p&gt;Berikut kode lengkapnya:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title></title>
 				<link>/demo/platformer/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>/demo/platformer/</guid>
