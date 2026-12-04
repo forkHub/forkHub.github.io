@@ -165,6 +165,7 @@
 	<div id="bar">
 		<button id="open" class="primary">Buka File</button>
 		<button id="flip">Ganti Kamera</button>
+		<button id="torch" disabled aria-pressed="false">💡 off</button>
 		<button id="settings">Setting</button>
 	</div>
 	<input type="file" id="file" accept="image/*">
@@ -174,6 +175,9 @@
 			var KEY = "camera-overlay-settings";
 			var DEFAULTS = { angle: 0, opacity: 25 };
 			var cfg = { angle: DEFAULTS.angle, opacity: DEFAULTS.opacity };
+			var torchButton = document.getElementById("torch");
+			var torchTrack = null;
+			var torchOn = false;
 
 			function load() {
 				try {
@@ -245,24 +249,52 @@
 				startCamera();
 			});
 
+			torchButton.addEventListener("click", function () {
+				if (!torchTrack) return;
+
+				var nextState = !torchOn;
+				torchButton.disabled = true;
+
+				torchTrack.applyConstraints({ advanced: [{ torch: nextState }] })
+					.then(function () {
+						torchOn = nextState;
+						torchButton.textContent = torchOn ? "off" : "on";
+						torchButton.setAttribute("aria-pressed", String(torchOn));
+						torchButton.disabled = false;
+					})
+					.catch(function () {
+						torchButton.disabled = false;
+						msg.style.display = "flex";
+						msg.textContent = "Lampu tidak dapat diubah pada kamera ini.";
+					});
+			});
+
 			function startCamera() {
 				if (stream) {
 					stream.getTracks().forEach(function (t) { t.stop(); });
 					stream = null;
 				}
+
 				if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
 					msg.style.display = "flex";
 					msg.textContent = "Kamera tidak didukung di browser ini.";
 					return;
 				}
+
 				navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } }, audio: false })
 					.then(function (s) {
 						stream = s;
 						video.srcObject = s;
-						let track = s.getAudioTracks()[0] || null;
-						if (track) {
-							track.applyConstraints({ advanced: [{ torch: true }] })
-						}
+
+						torchTrack = s.getVideoTracks()[0] || null;
+						torchOn = false;
+						var caps = torchTrack && torchTrack.getCapabilities
+							? torchTrack.getCapabilities()
+							: {};
+						torchButton.disabled = caps.torch !== true;
+						torchButton.textContent = caps.torch === true ? "💡 on" : "💡 ∅";
+						torchButton.setAttribute("aria-pressed", "false");
+
 						return video.play();
 					})
 					.then(function () { msg.style.display = "none"; })
@@ -271,6 +303,8 @@
 						msg.textContent = "Kamera tidak bisa diakses. Izinkan akses kamera lalu muat ulang halaman.";
 					});
 			}
+
+
 
 			function resize() {
 				var r = stage.getBoundingClientRect();
