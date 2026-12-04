@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.fbb9baf7573768d711cfbf22e52241a77d5a0e41c56f8fcbb94cf174300c76e3.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h1 id="tutorial-basik-membuat-simulasi-bola-memantul-dengan-efek-gravitasi">Tutorial Basik: Membuat Simulasi Bola Memantul dengan Efek Gravitasi</h1>
+<p>Tutorial ini akan menjelaskan cara kerja simulasi fisika sederhana menggunakan <strong>Basik</strong>. Kode ini menciptakan gerakan <strong>bola bergerak, jatuh karena gravitasi, dan memantul</strong> ketika menabrak batas layar.</p>
+<hr>
+<h2 id="-konsep-utama-analogi--logika">💡 Konsep Utama (Analogi &amp; Logika)</h2>
+<p>Bayangkan Kamu melempar bola ke samping di dalam sebuah ruangan berukuran 800×600 piksel:</p>
+<ol>
+<li><strong>Kecepatan Horizontal (v_x):</strong> Bola terus bergerak ke kanan/kiri secara konstan.</li>
+<li><strong>Gravitasi (grav):</strong> Ada gaya tarik ke bawah yang membuat gerakan jatuh bola semakin lama semakin cepat.</li>
+<li><strong>Pantulan (v_y):</strong> Ketika bola menyentuh lantai, bola diberi dorongan ke atas untuk memantul kembali.</li>
+</ol>
+<hr>
+<h2 id="-bedah-kode-langkah-demi-langkah">🛠️ Bedah Kode Langkah demi Langkah</h2>
+<h3 id="langkah-1-inisialisasi-aplikasi-dan-gambar">Langkah 1: Inisialisasi Aplikasi dan Gambar</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bola</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bola&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span></code></pre></div><ul>
+<li><strong><code>mulai();</code></strong>: Perintah wajib untuk menginisialisasi kanvas aplikasi Basik berukuran standar 800 x 600 piksel.</li>
+<li><strong><code>muatGambar(&quot;bola&quot;);</code></strong>: Memuat aset gambar bernama <code>&quot;bola&quot;</code> dari folder aset dan menyimpannya ke dalam variabel <code>bola</code> sebagai objek gambar.</li>
+<li><strong><code>pusatGambar(bola, 32, 32);</code></strong>: Menentukan titik pusat rotasi/posisi (<em>anchor point</em>) di tengah gambar bola (32 piksel dari kiri dan atas).</li>
+</ul>
+<hr>
+<h3 id="langkah-2-mengatur-variabel-vektor-dan-fisika">Langkah 2: Mengatur Variabel Vektor dan Fisika</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">grav</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>;
+</span></span></code></pre></div><ul>
+<li><strong><code>vx = 3</code></strong>: Kecepatan horizontal sebesar 3 piksel per <em>frame</em> ke arah kanan.</li>
+<li><strong><code>vy = 0</code></strong>: Kecepatan awal vertikal bernilai 0 (bola mulai jatuh dari kondisi diam).</li>
+<li><strong><code>grav = 0.1</code></strong>: Besarnya akselerasi gravitasi yang secara bertahap menambah nilai <code>vy</code> setiap <em>frame</em>.</li>
+</ul>
+<hr>
+<h3 id="langkah-3-fungsi-perulangan-utama-update">Langkah 3: Fungsi Perulangan Utama (<code>update</code>)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vy</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">grav</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">geserGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#a6e22e">vx</span>, <span style="color:#a6e22e">vy</span>);
+</span></span><span style="display:flex;"><span>    ...
+</span></span></code></pre></div><ul>
+<li><strong><code>function update()</code></strong>: Fungsi <em>event handler</em> bawaan Basik yang dipanggil secara otomatis terus-menerus di setiap pembaruan layar (<em>frame loop</em>).</li>
+<li><strong><code>vy += grav;</code></strong>: Menerapkan gaya gravitasi. Di setiap <em>frame</em>, kecepatan jatuh bertambah 0.1 piksel.</li>
+<li><strong><code>geserGambar(bola, vx, vy);</code></strong>: Mengubah posisi objek bola berdasarkan kecepatan horizontal (<code>vx</code>) dan kecepatan vertikal (<code>vy</code>).</li>
+</ul>
+<hr>
+<h3 id="langkah-4-deteksi-batas-layar--logika-pantulan-collision-detection">Langkah 4: Deteksi Batas Layar &amp; Logika Pantulan (<em>Collision Detection</em>)</h3>
+<p>Kanvas Basik memiliki ukuran 800 x 600 piksel. Karena titik pusat bola berada di radius 32 piksel, maka batas efektif gerakan bola berada di kisaran X (32 s/d 768) dan Y (32 s/d 568).</p>
+<h4 id="a-pantulan-dinding-kanan-dan-kiri">A. Pantulan Dinding Kanan dan Kiri</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">768</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">768</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">32</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><strong>Jika <code>bola.x &gt; 768</code> (Menabrak Dinding Kanan):</strong> Posisi dikunci di 768 agar bola tidak keluar layar, lalu <code>vx</code> diubah menjadi <code>-3</code> (pantulkan ke arah kiri).</li>
+<li><strong>Jika <code>bola.x &lt; 32</code> (Menabrak Dinding Kiri):</strong> Posisi dikunci di 32, lalu <code>vx</code> diubah menjadi <code>3</code> (pantulkan ke arah kanan).</li>
+</ul>
+<h4 id="b-pantulan-atas-dan-lantai">B. Pantulan Atas dan Lantai</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">32</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">568</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">568</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><strong>Jika <code>bola.y &lt; 32</code> (Menabrak Atap):</strong> Posisi dikunci di 32, lalu <code>vy</code> diubah menjadi <code>4</code> untuk mendorong bola kembali ke bawah.</li>
+<li><strong>Jika <code>bola.y &gt; 568</code> (Menabrak Lantai):</strong> Posisi dikunci di 568. Nilai <code>vy</code> diubah menjadi <code>-10</code> untuk memberikan dorongan kuat ke atas (efek pantulan tinggi).</li>
+</ul>
+<hr>
+<h3 id="langkah-5-membersihkan-layar-dan-merendisi-gambar">Langkah 5: Membersihkan Layar dan Merendisi Gambar</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span>    <span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bola</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><strong><code>bl();</code></strong>: Singkatan dari <code>bersihkanLayar()</code>. Menghapus jejak visual dari <em>frame</em> sebelumnya agar tampilan tidak berbayang/menumpuk.</li>
+<li><strong><code>stempel(bola);</code></strong>: Menggambar objek bola ke posisi X dan Y terbarunya di atas kanvas.</li>
+</ul>
+<hr>
+<h2 id="-kode-lengkap-berkomentar">📝 Kode Lengkap Berkomentar</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// 1. Inisialisasi kanvas Basik
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 2. Memuat dan mengatur titik pusat gambar bola
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bola</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bola&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 3. Deklarasi variabel gerak fisika
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;      <span style="color:#75715e">// Kecepatan horizontal (ke kanan)
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;      <span style="color:#75715e">// Kecepatan vertikal awal
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">grav</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>;  <span style="color:#75715e">// Akselerasi gravitasi
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 4. Perulangan utama yang berjalan di setiap frame
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Tambah kecepatan jatuh akibat gravitasi
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vy</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">grav</span>;
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pindahkan koordinat bola
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">geserGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#a6e22e">vx</span>, <span style="color:#a6e22e">vy</span>);
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pantulan Dinding Kanan
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">768</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">768</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pantulan Dinding Kiri
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">32</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pantulan Atap
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">32</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Pantulan Lantai (Lompatan Bola)
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">568</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">bola</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">568</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Bersihkan layar lama dan gambar posisi baru
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bola</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h2 id="-tantangan-eksperimen-interaktif">🎮 Tantangan Eksperimen Interaktif</h2>
+<p>Cobalah memodifikasi kode di atas untuk melihat efek perubahan logika fisikanya:</p>
+<ol>
+<li><strong>Gravitasi Luar Angkasa:</strong> Ubah <code>let grav = 0.02;</code> dan amati bagaimana bola tampak melayang lambat.</li>
+<li><strong>Lompatan Super:</strong> Ubah <code>vy = -10</code> pada bagian lantai menjadi <code>vy = -15</code> agar bola memantul lebih tinggi.</li>
+<li><strong>Kontrol Interaktif:</strong> Tambahkan fungsi <code>mouseDitekan()</code> untuk memindahkan bola ke posisi kursor mouse secara langsung ketika layar diklik.</li>
+</ol>
+
+
+	</div>
+</body>
+
+</html>

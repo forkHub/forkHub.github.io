@@ -64,6 +64,57 @@
     </section>
   
     <section>
+      <h2><a href="../demo/gravitasi/"></a></h2>
+      <p><a href="../">Beranda</a></p>
+<h1 id="tutorial-basik-membuat-simulasi-bola-memantul-dengan-efek-gravitasi">Tutorial Basik: Membuat Simulasi Bola Memantul dengan Efek Gravitasi</h1>
+<p>Tutorial ini akan menjelaskan cara kerja simulasi fisika sederhana menggunakan <strong>Basik</strong>. Kode ini menciptakan gerakan <strong>bola bergerak, jatuh karena gravitasi, dan memantul</strong> ketika menabrak batas layar.</p>
+<hr>
+<h2 id="-konsep-utama-analogi--logika">💡 Konsep Utama (Analogi &amp; Logika)</h2>
+<p>Bayangkan Kamu melempar bola ke samping di dalam sebuah ruangan berukuran 800×600 piksel:</p>
+<ol>
+<li><strong>Kecepatan Horizontal (v_x):</strong> Bola terus bergerak ke kanan/kiri secara konstan.</li>
+<li><strong>Gravitasi (grav):</strong> Ada gaya tarik ke bawah yang membuat gerakan jatuh bola semakin lama semakin cepat.</li>
+<li><strong>Pantulan (v_y):</strong> Ketika bola menyentuh lantai, bola diberi dorongan ke atas untuk memantul kembali.</li>
+</ol>
+<hr>
+<h2 id="-bedah-kode-langkah-demi-langkah">🛠️ Bedah Kode Langkah demi Langkah</h2>
+<h3 id="langkah-1-inisialisasi-aplikasi-dan-gambar">Langkah 1: Inisialisasi Aplikasi dan Gambar</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bola</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bola&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">32</span>);
+</span></span></code></pre></div><ul>
+<li><strong><code>mulai();</code></strong>: Perintah wajib untuk menginisialisasi kanvas aplikasi Basik berukuran standar 800 x 600 piksel.</li>
+<li><strong><code>muatGambar(&quot;bola&quot;);</code></strong>: Memuat aset gambar bernama <code>&quot;bola&quot;</code> dari folder aset dan menyimpannya ke dalam variabel <code>bola</code> sebagai objek gambar.</li>
+<li><strong><code>pusatGambar(bola, 32, 32);</code></strong>: Menentukan titik pusat rotasi/posisi (<em>anchor point</em>) di tengah gambar bola (32 piksel dari kiri dan atas).</li>
+</ul>
+<hr>
+<h3 id="langkah-2-mengatur-variabel-vektor-dan-fisika">Langkah 2: Mengatur Variabel Vektor dan Fisika</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vx</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">vy</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">grav</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.1</span>;
+</span></span></code></pre></div><ul>
+<li><strong><code>vx = 3</code></strong>: Kecepatan horizontal sebesar 3 piksel per <em>frame</em> ke arah kanan.</li>
+<li><strong><code>vy = 0</code></strong>: Kecepatan awal vertikal bernilai 0 (bola mulai jatuh dari kondisi diam).</li>
+<li><strong><code>grav = 0.1</code></strong>: Besarnya akselerasi gravitasi yang secara bertahap menambah nilai <code>vy</code> setiap <em>frame</em>.</li>
+</ul>
+<hr>
+<h3 id="langkah-3-fungsi-perulangan-utama-update">Langkah 3: Fungsi Perulangan Utama (<code>update</code>)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">vy</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">grav</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">geserGambar</span>(<span style="color:#a6e22e">bola</span>, <span style="color:#a6e22e">vx</span>, <span style="color:#a6e22e">vy</span>);
+</span></span><span style="display:flex;"><span>    ...
+</span></span></code></pre></div><ul>
+<li><strong><code>function update()</code></strong>: Fungsi <em>event handler</em> bawaan Basik yang dipanggil secara otomatis terus-menerus di setiap pembaruan layar (<em>frame loop</em>).</li>
+<li><strong><code>vy += grav;</code></strong>: Menerapkan gaya gravitasi. Di setiap <em>frame</em>, kecepatan jatuh bertambah 0.1 piksel.</li>
+<li><strong><code>geserGambar(bola, vx, vy);</code></strong>: Mengubah posisi objek bola berdasarkan kecepatan horizontal (<code>vx</code>) dan kecepatan vertikal (<code>vy</code>).</li>
+</ul>
+<hr>
+<h3 id="langkah-4-deteksi-batas-layar--logika-pantulan-collision-detection">Langkah 4: Deteksi Batas Layar &amp; Logika Pantulan (<em>Collision Detection</em>)</h3>
+<p>Kanvas Basik memiliki ukuran 800 x 600 piksel. Karena titik pusat bola berada di radius 32 piksel, maka batas efektif gerakan bola berada di kisaran X (32 s/d 768) dan Y (32 s/d 568).</p>
+    </section>
+  
+    <section>
       <h2><a href="../demo/platformer/"></a></h2>
       <p><a href="../">Beranda</a></p>
 <h1 id="panduan-belajar-membuat-gim-platformer-astronot-sederhana-dengan-basik">Panduan Belajar: Membuat Gim Platformer Astronot Sederhana dengan Basik</h1>
