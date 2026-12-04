@@ -1,197 +1,325 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kamera Overlay</title>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#0b0b0d;--panel:rgba(28,28,32,.94);--fg:#f4f4f5;--muted:#a1a1aa;--accent:#4f8cff;--line:rgba(255,255,255,.12)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-body{display:flex;flex-direction:column}
-#stage{flex:1;min-height:0;position:relative}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:15px;pointer-events:none}
-#bar{display:flex;gap:10px;padding:10px 12px;background:var(--panel);border-top:1px solid var(--line)}
-button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#2a2a30;color:var(--fg);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
-button:active{background:#3a3a42}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-#panel{display:none;padding:14px 16px 16px;background:var(--panel);border-top:1px solid var(--line)}
-#panel.open{display:block}
-.row{margin-bottom:14px}
-.row label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
-.row label span{color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:32px;accent-color:var(--accent)}
-#reset{min-height:42px;flex:none;width:100%}
-input[type=file]{display:none}
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Kamera Overlay</title>
+	<style>
+		:root {
+			box-sizing: border-box;
+			padding-top: env(safe-area-inset-top, 0px);
+			padding-bottom: env(safe-area-inset-bottom, 0px);
+			--bg: #0b0b0d;
+			--panel: rgba(28, 28, 32, .94);
+			--fg: #f4f4f5;
+			--muted: #a1a1aa;
+			--accent: #4f8cff;
+			--line: rgba(255, 255, 255, .12)
+		}
+
+		html {
+			scroll-padding-top: env(safe-area-inset-top, 0px)
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: inherit
+		}
+
+		html,
+		body {
+			height: 100%;
+			margin: 0;
+			background: var(--bg);
+			color: var(--fg);
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			overflow: hidden
+		}
+
+		body {
+			display: flex;
+			flex-direction: column
+		}
+
+		#stage {
+			flex: 1;
+			min-height: 0;
+			position: relative
+		}
+
+		canvas {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			display: block
+		}
+
+		#msg {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 24px;
+			color: var(--muted);
+			font-size: 15px;
+			pointer-events: none
+		}
+
+		#bar {
+			display: flex;
+			gap: 10px;
+			padding: 10px 12px;
+			background: var(--panel);
+			border-top: 1px solid var(--line)
+		}
+
+		button {
+			flex: 1;
+			min-height: 48px;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: #2a2a30;
+			color: var(--fg);
+			font-size: 15px;
+			font-weight: 600;
+			cursor: pointer;
+			font-family: inherit
+		}
+
+		button:active {
+			background: #3a3a42
+		}
+
+		button.primary {
+			background: var(--accent);
+			border-color: var(--accent);
+			color: #fff
+		}
+
+		#panel {
+			display: none;
+			padding: 14px 16px 16px;
+			background: var(--panel);
+			border-top: 1px solid var(--line)
+		}
+
+		#panel.open {
+			display: block
+		}
+
+		.row {
+			margin-bottom: 14px
+		}
+
+		.row label {
+			display: flex;
+			justify-content: space-between;
+			font-size: 14px;
+			margin-bottom: 6px
+		}
+
+		.row label span {
+			color: var(--muted);
+			font-variant-numeric: tabular-nums
+		}
+
+		input[type=range] {
+			width: 100%;
+			height: 32px;
+			accent-color: var(--accent)
+		}
+
+		#reset {
+			min-height: 42px;
+			flex: none;
+			width: 100%
+		}
+
+		input[type=file] {
+			display: none
+		}
+	</style>
 </head>
+
 <body>
-<div id="stage">
-  <canvas id="cv"></canvas>
-  <div id="msg">Memulai kamera…</div>
-</div>
-<div id="panel">
-  <div class="row">
-    <label for="angle">Sudut <span id="angleV">0°</span></label>
-    <input type="range" id="angle" min="-180" max="180" step="1" value="0">
-  </div>
-  <div class="row">
-    <label for="opacity">Opacity <span id="opacityV">25%</span></label>
-    <input type="range" id="opacity" min="0" max="100" step="1" value="25">
-  </div>
-  <button id="reset">Atur ulang</button>
-</div>
-<div id="bar">
-  <button id="open" class="primary">Buka File</button>
-  <button id="flip">Ganti Kamera</button>
-  <button id="settings">Setting</button>
-</div>
-<input type="file" id="file" accept="image/*">
+	<div id="stage">
+		<canvas id="cv"></canvas>
+		<div id="msg">Memulai kamera…</div>
+	</div>
+	<div id="panel">
+		<div class="row">
+			<label for="angle">Sudut <span id="angleV">0°</span></label>
+			<input type="range" id="angle" min="-180" max="180" step="1" value="0">
+		</div>
+		<div class="row">
+			<label for="opacity">Opacity <span id="opacityV">25%</span></label>
+			<input type="range" id="opacity" min="0" max="100" step="1" value="25">
+		</div>
+		<button id="reset">Atur ulang</button>
+	</div>
+	<div id="bar">
+		<button id="open" class="primary">Buka File</button>
+		<button id="flip">Ganti Kamera</button>
+		<button id="settings">Setting</button>
+	</div>
+	<input type="file" id="file" accept="image/*">
 
-<script>
-(function(){
-  var KEY = "camera-overlay-settings";
-  var DEFAULTS = {angle:0, opacity:25};
-  var cfg = {angle:DEFAULTS.angle, opacity:DEFAULTS.opacity};
+	<script>
+		(function () {
+			var KEY = "camera-overlay-settings";
+			var DEFAULTS = { angle: 0, opacity: 25 };
+			var cfg = { angle: DEFAULTS.angle, opacity: DEFAULTS.opacity };
 
-  function load(){
-    try{
-      var raw = localStorage.getItem(KEY);
-      if(raw){
-        var o = JSON.parse(raw);
-        if(typeof o.angle === "number") cfg.angle = o.angle;
-        if(typeof o.opacity === "number") cfg.opacity = o.opacity;
-      }
-    }catch(e){}
-  }
-  function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){}
-  }
-  load();
+			function load() {
+				try {
+					var raw = localStorage.getItem(KEY);
+					if (raw) {
+						var o = JSON.parse(raw);
+						if (typeof o.angle === "number") cfg.angle = o.angle;
+						if (typeof o.opacity === "number") cfg.opacity = o.opacity;
+					}
+				} catch (e) { }
+			}
+			function save() {
+				try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { }
+			}
+			load();
 
-  var cv = document.getElementById("cv");
-  var ctx = cv.getContext("2d");
-  var stage = document.getElementById("stage");
-  var msg = document.getElementById("msg");
-  var panel = document.getElementById("panel");
-  var angleEl = document.getElementById("angle");
-  var opacityEl = document.getElementById("opacity");
-  var angleV = document.getElementById("angleV");
-  var opacityV = document.getElementById("opacityV");
-  var fileEl = document.getElementById("file");
+			var cv = document.getElementById("cv");
+			var ctx = cv.getContext("2d");
+			var stage = document.getElementById("stage");
+			var msg = document.getElementById("msg");
+			var panel = document.getElementById("panel");
+			var angleEl = document.getElementById("angle");
+			var opacityEl = document.getElementById("opacity");
+			var angleV = document.getElementById("angleV");
+			var opacityV = document.getElementById("opacityV");
+			var fileEl = document.getElementById("file");
 
-  var video = document.createElement("video");
-  video.setAttribute("playsinline","");
-  video.muted = true;
-  var stream = null;
-  var facing = "environment";
-  var overlay = null;
-  var cw = 0, ch = 0, dpr = 1;
+			var video = document.createElement("video");
+			video.setAttribute("playsinline", "");
+			video.muted = true;
+			var stream = null;
+			var facing = "environment";
+			var overlay = null;
+			var cw = 0, ch = 0, dpr = 1;
 
-  function syncUI(){
-    angleEl.value = cfg.angle;
-    opacityEl.value = cfg.opacity;
-    angleV.textContent = cfg.angle + "°";
-    opacityV.textContent = cfg.opacity + "%";
-  }
-  syncUI();
+			function syncUI() {
+				angleEl.value = cfg.angle;
+				opacityEl.value = cfg.opacity;
+				angleV.textContent = cfg.angle + "°";
+				opacityV.textContent = cfg.opacity + "%";
+			}
+			syncUI();
 
-  angleEl.addEventListener("input", function(){
-    cfg.angle = parseInt(angleEl.value,10); syncUI(); save();
-  });
-  opacityEl.addEventListener("input", function(){
-    cfg.opacity = parseInt(opacityEl.value,10); syncUI(); save();
-  });
-  document.getElementById("reset").addEventListener("click", function(){
-    cfg.angle = DEFAULTS.angle; cfg.opacity = DEFAULTS.opacity; syncUI(); save();
-  });
-  document.getElementById("settings").addEventListener("click", function(){
-    panel.classList.toggle("open"); resize();
-  });
-  document.getElementById("open").addEventListener("click", function(){ fileEl.click(); });
-  fileEl.addEventListener("change", function(){
-    var f = fileEl.files && fileEl.files[0];
-    if(!f) return;
-    var url = URL.createObjectURL(f);
-    var img = new Image();
-    img.onload = function(){ overlay = img; };
-    img.onerror = function(){ msg.style.display = "flex"; msg.textContent = "Gagal membuka gambar."; };
-    img.src = url;
-    fileEl.value = "";
-  });
-  document.getElementById("flip").addEventListener("click", function(){
-    facing = facing === "environment" ? "user" : "environment";
-    startCamera();
-  });
+			angleEl.addEventListener("input", function () {
+				cfg.angle = parseInt(angleEl.value, 10); syncUI(); save();
+			});
+			opacityEl.addEventListener("input", function () {
+				cfg.opacity = parseInt(opacityEl.value, 10); syncUI(); save();
+			});
+			document.getElementById("reset").addEventListener("click", function () {
+				cfg.angle = DEFAULTS.angle; cfg.opacity = DEFAULTS.opacity; syncUI(); save();
+			});
+			document.getElementById("settings").addEventListener("click", function () {
+				panel.classList.toggle("open"); resize();
+			});
+			document.getElementById("open").addEventListener("click", function () { fileEl.click(); });
+			fileEl.addEventListener("change", function () {
+				var f = fileEl.files && fileEl.files[0];
+				if (!f) return;
+				var url = URL.createObjectURL(f);
+				var img = new Image();
+				img.onload = function () { overlay = img; };
+				img.onerror = function () { msg.style.display = "flex"; msg.textContent = "Gagal membuka gambar."; };
+				img.src = url;
+				fileEl.value = "";
+			});
+			document.getElementById("flip").addEventListener("click", function () {
+				facing = facing === "environment" ? "user" : "environment";
+				startCamera();
+			});
 
-  function startCamera(){
-    if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      msg.style.display = "flex";
-      msg.textContent = "Kamera tidak didukung di browser ini.";
-      return;
-    }
-    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}}, audio:false})
-      .then(function(s){
-        stream = s; video.srcObject = s; return video.play();
-      })
-      .then(function(){ msg.style.display = "none"; })
-      .catch(function(){
-        msg.style.display = "flex";
-        msg.textContent = "Kamera tidak bisa diakses. Izinkan akses kamera lalu muat ulang halaman.";
-      });
-  }
+			function startCamera() {
+				if (stream) {
+					stream.getTracks().forEach(function (t) { t.stop(); });
+					stream = null;
+				}
+				if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+					msg.style.display = "flex";
+					msg.textContent = "Kamera tidak didukung di browser ini.";
+					return;
+				}
+				navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } }, audio: false })
+					.then(function (s) {
+						stream = s;
+						video.srcObject = s;
+						let track = s.getAudioTracks()[0] || null;
+						if (track) {
+							track.applyConstraints({ advanced: [{ torch: true }] })
+						}
+						return video.play();
+					})
+					.then(function () { msg.style.display = "none"; })
+					.catch(function () {
+						msg.style.display = "flex";
+						msg.textContent = "Kamera tidak bisa diakses. Izinkan akses kamera lalu muat ulang halaman.";
+					});
+			}
 
-  function resize(){
-    var r = stage.getBoundingClientRect();
-    dpr = window.devicePixelRatio || 1;
-    cw = Math.max(1, Math.round(r.width));
-    ch = Math.max(1, Math.round(r.height));
-    cv.width = Math.round(cw * dpr);
-    cv.height = Math.round(ch * dpr);
-  }
-  window.addEventListener("resize", resize);
-  if(window.ResizeObserver){ new ResizeObserver(resize).observe(stage); }
-  resize();
+			function resize() {
+				var r = stage.getBoundingClientRect();
+				dpr = window.devicePixelRatio || 1;
+				cw = Math.max(1, Math.round(r.width));
+				ch = Math.max(1, Math.round(r.height));
+				cv.width = Math.round(cw * dpr);
+				cv.height = Math.round(ch * dpr);
+			}
+			window.addEventListener("resize", resize);
+			if (window.ResizeObserver) { new ResizeObserver(resize).observe(stage); }
+			resize();
 
-  function draw(){
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0,0,cw,ch);
+			function draw() {
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				ctx.fillStyle = "#000";
+				ctx.fillRect(0, 0, cw, ch);
 
-    if(video.readyState >= 2 && video.videoWidth){
-      var vw = video.videoWidth, vh = video.videoHeight;
-      var s = Math.max(cw/vw, ch/vh);
-      var dw = vw*s, dh = vh*s;
-      ctx.save();
-      if(facing === "user"){ ctx.translate(cw,0); ctx.scale(-1,1); }
-      ctx.drawImage(video,(cw-dw)/2,(ch-dh)/2,dw,dh);
-      ctx.restore();
-    }
+				if (video.readyState >= 2 && video.videoWidth) {
+					var vw = video.videoWidth, vh = video.videoHeight;
+					var s = Math.max(cw / vw, ch / vh);
+					var dw = vw * s, dh = vh * s;
+					ctx.save();
+					if (facing === "user") { ctx.translate(cw, 0); ctx.scale(-1, 1); }
+					ctx.drawImage(video, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+					ctx.restore();
+				}
 
-    if(overlay){
-      var iw = overlay.naturalWidth, ih = overlay.naturalHeight;
-      var rad = cfg.angle * Math.PI / 180;
-      var c = Math.abs(Math.cos(rad)), sn = Math.abs(Math.sin(rad));
-      var bw = iw*c + ih*sn, bh = iw*sn + ih*c;
-      var k = Math.min(cw/bw, ch/bh);
-      var w = iw*k, h = ih*k;
-      ctx.save();
-      ctx.globalAlpha = cfg.opacity/100;
-      ctx.translate(cw/2, ch/2);
-      ctx.rotate(rad);
-      ctx.drawImage(overlay, -w/2, -h/2, w, h);
-      ctx.restore();
-    }
-    requestAnimationFrame(draw);
-  }
+				if (overlay) {
+					var iw = overlay.naturalWidth, ih = overlay.naturalHeight;
+					var rad = cfg.angle * Math.PI / 180;
+					var c = Math.abs(Math.cos(rad)), sn = Math.abs(Math.sin(rad));
+					var bw = iw * c + ih * sn, bh = iw * sn + ih * c;
+					var k = Math.min(cw / bw, ch / bh);
+					var w = iw * k, h = ih * k;
+					ctx.save();
+					ctx.globalAlpha = cfg.opacity / 100;
+					ctx.translate(cw / 2, ch / 2);
+					ctx.rotate(rad);
+					ctx.drawImage(overlay, -w / 2, -h / 2, w, h);
+					ctx.restore();
+				}
+				requestAnimationFrame(draw);
+			}
 
-  startCamera();
-  requestAnimationFrame(draw);
-})();
-</script>
+			startCamera();
+			requestAnimationFrame(draw);
+		})();
+	</script>
 </body>
+
 </html>
