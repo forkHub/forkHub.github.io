@@ -13,6 +13,13 @@
 			<atom:link href="/demo/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title></title>
+				<link>/demo/animasi/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>/demo/animasi/</guid>
+				<description>&lt;p&gt;&lt;a href=&#34;../&#34;&gt;Beranda&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h4 id=&#34;tutorial-pemrograman-basik-membuat-efek-animasi-asap&#34;&gt;&lt;strong&gt;Tutorial Pemrograman Basik: Membuat Efek Animasi Asap&lt;/strong&gt;&lt;/h4&gt;&#xA;&lt;hr&gt;&#xA;&lt;h5 id=&#34;1-gambaran-hasil-akhir-bottom-line-up-front&#34;&gt;&lt;strong&gt;1. Gambaran Hasil Akhir (Bottom Line Up Front)&lt;/strong&gt;&lt;/h5&gt;&#xA;&lt;p&gt;Tujuan utama dari potongan kode ini adalah untuk membuat &lt;strong&gt;efek animasi asap&lt;/strong&gt; yang bergerak secara berulang (&lt;em&gt;looping&lt;/em&gt;) secara terus-menerus di atas kanvas. Program ini memuat dua aset animasi spritesheet, mengatur ukuran serta posisi horizontalnya secara berdampingan, lalu memperbarui frame animasi secara otomatis pada setiap siklus pembaruan layar (&lt;em&gt;screen update&lt;/em&gt;).&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h5 id=&#34;2-konsep-dasar-mental-model&#34;&gt;&lt;strong&gt;2. Konsep Dasar (Mental Model)&lt;/strong&gt;&lt;/h5&gt;&#xA;&lt;p&gt;Sebelum membedah kode baris demi baris, mari pahami logika di balik animasi digital. Animasi komputer bekerja mirip dengan buku tumpuk gambar (&lt;em&gt;flipbook&lt;/em&gt;). Agar gambar terlihat bergerak secara halus tanpa meninggalkan jejak noda dari gambar sebelumnya, sistem harus melakukan tiga langkah utama dalam fungsi perulangan:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title></title>
 				<link>/demo/bola_memantul/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>/demo/bola_memantul/</guid>
