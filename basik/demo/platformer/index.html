@@ -99,7 +99,7 @@
 <h2 id="4-langkah-3-menghidupkan-gim-dengan-fungsi-update">4. Langkah 3: Menghidupkan Gim dengan Fungsi <code>update()</code></h2>
 <p>Dalam framework Basik, fungsi <code>update()</code> adalah <strong>jantung permainan</strong> (<em>game loop</em>). Basik akan secara otomatis memanggil fungsi ini berulang-ulang puluhan kali dalam satu detik (biasanya 60 <em>frame</em> per detik).</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Seluruh logika gerakan, tabrakan, dan gambar dijalankan di dalam sini!
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Seluruh logika gerakan, tabrakan, dan gambar dijalankan di dalam sini! 
 </span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Setiap kali <code>update()</code> berjalan, gim akan melakukan tiga hal berurutan:</p>
 <ol>
@@ -122,7 +122,7 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">240</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) { 
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
@@ -145,7 +145,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowRight&#34;</span>)) {
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+=</span> <span style="color:#a6e22e">velX</span>;
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">320</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">320</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">32</span> <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">320</span>) <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">320</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>; 
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
 </span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
@@ -185,7 +185,7 @@
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">bintang</span>)) {
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">bintang</span>)) { 
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bintang</span>.<span style="color:#a6e22e">x</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">acak</span>(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">300</span>);
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h3 id="penjelasan-logika">Penjelasan Logika:</h3>
@@ -198,7 +198,7 @@
 <p>Di bagian akhir fungsi <code>update()</code>, kita harus menampilkan posisi terbaru dari seluruh objek ke atas kanvas.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">bl</span>();
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">astro</span>);
-</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">halangan</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">halangan</span>); 
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>);
 </span></span></code></pre></div><h3 id="analogi-stempel-dan-bersihkan-layar">Analogi <em>Stempel</em> dan <em>Bersihkan Layar</em>:</h3>
 <ul>
@@ -247,7 +247,7 @@
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Landasan Atas Balok Halangan
-</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) {
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span><span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">gambarTabrakan</span>(<span style="color:#a6e22e">astro</span>, <span style="color:#a6e22e">halangan</span>)) { 
 </span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">astro</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">halangan</span>.<span style="color:#a6e22e">y</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">32</span>;
 </span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">velY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
 </span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">diLantai</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;

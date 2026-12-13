@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h1 id="tutorial-memutar-objek-roket-secara-interaktif-dengan-basik">Tutorial: Memutar Objek Roket Secara Interaktif dengan Basik</h1>
+<p>Tutorial ini membahas cara membuat aplikasi visual sederhana di mana sebuah objek gambar roket diposisikan di layar dan dapat diputar rotasinya hanya dengan melakukan aksi <em>drag</em> (menyeret kursor mouse atau sentuhan) di area kanvas mana saja.</p>
+<hr>
+<h3 id="1-kode-program-utuh">1. Kode Program Utuh</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">320</span>, <span style="color:#ae81ff">240</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">16</span>, <span style="color:#ae81ff">16</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Drag dimana saja untuk memutar roket&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);  
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="2-bedah-kode-langkah-demi-langkah">2. Bedah Kode Langkah demi Langkah</h3>
+<h4 id="tahap-1-inisialisasi-aplikasi-dan-memuat-aset">Tahap 1: Inisialisasi Aplikasi dan Memuat Aset</h4>
+<ul>
+<li>
+<p><strong><code>mulai();</code></strong>
+Perintah awal yang wajib dipanggil untuk memulai dan menginisialisasi aplikasi Basik. Secara otomatis, Basik akan menyiapkan area kanvas dengan ukuran default 800×600 piksel.</p>
+</li>
+<li>
+<p><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong>
+Fungsi <code>muatGambar(&quot;roket&quot;)</code> memuat berkas gambar roket dari folder aset dan mengembalikan sebuah objek berjenis <code>Gambar</code>. Variabel <code>roket</code> ini menampung seluruh informasi properti gambar seperti posisi koordinat, ukuran, nilai rotasi, dan status interaksinya.</p>
+</li>
+</ul>
+<hr>
+<h4 id="tahap-2-pengaturan-sifat-dan-poros-objek">Tahap 2: Pengaturan Sifat dan Poros Objek</h4>
+<ul>
+<li>
+<p><strong><code>roket.tipeDrag = 4;</code></strong>
+Objek <code>Gambar</code> pada Basik memiliki properti <code>tipeDrag</code> yang mengatur bagaimana objek merespons interaksi seret (<em>drag</em>).</p>
+<ul>
+<li>Nilai <strong><code>4</code></strong> mengaktifkan mode <strong>rotasi tanpa sentuh</strong> (<em>rotasi bebas tanpa harus menyentuh objek langsung</em>).</li>
+<li>Pengguna tidak perlu menekan langsung di atas gambar roket; cukup menyeret kursor mouse di mana saja pada kanvas, dan sudut <code>rotasi</code> pada objek roket akan berputar secara otomatis mengikuti arah <em>drag</em>.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>posisiGambar(roket, 320, 240);</code></strong>
+Fungsi ini menentukan posisi awal objek <code>roket</code> di kanvas pada koordinat X = 320 dan Y = 240.</p>
+</li>
+<li>
+<p><strong><code>pusatGambar(roket, 16, 16);</code></strong>
+Perintah ini menentukan titik pusat (<em>pivot point</em> / titik tumpu rotasi) pada objek <code>roket</code> dengan mengatur koordinat lokal <code>pusatX</code> dan <code>pusatY</code>. Dengan menetapkan titik pusat pada posisi (16, 16)—misalnya titik tengah untuk gambar berukuran 32×32 piksel—roket akan berputar tepat di poros tengah gambarnya, bukan berputar mengelilingi sudut kiri atas gambar.</p>
+</li>
+</ul>
+<hr>
+<h4 id="tahap-3-loop-pembaruan-layar-update">Tahap 3: Loop Pembaruan Layar (<code>update</code>)</h4>
+<ul>
+<li>
+<p><strong><code>function update() { ... }</code></strong>
+Basik memiliki sistem pembaruan aplikasi otomatis. Fungsi <code>update()</code> yang Anda deklarasikan akan dipanggil oleh sistem Basik secara berulang pada setiap <em>frame</em> untuk memperbarui tampilan aplikasi.</p>
+</li>
+<li>
+<p><strong><code>bl();</code></strong>
+Singkatan dari perintah <strong><code>bersihkanLayar()</code></strong>. Fungsi ini menghapus dan membersihkan seluruh isi kanvas pada setiap <em>frame</em> baru. Jika perintah ini tidak dipanggil, gambar roket dan teks dari <em>frame</em> sebelumnya akan tetap tertinggal dan menumpuk di layar.</p>
+</li>
+<li>
+<p><strong><code>stempel(roket);</code></strong>
+Perintah <code>stempel()</code> berfungsi menggambar objek ke kanvas. Dengan memasukkan objek <code>roket</code>, Basik akan merender gambar roket sesuai koordinat (X, Y) serta derajat <code>rotasi</code> terbaru yang sudah dihitung dari aksi <em>drag</em> pengguna.</p>
+</li>
+<li>
+<p><strong><code>tulis(&quot;Drag dimana saja untuk memutar roket&quot;, 10, 20);</code></strong>
+Perintah <code>tulis()</code> menampilkan teks informasi di layar pada posisi koordinat X = 10 dan Y = 20.</p>
+</li>
+</ul>
+<hr>
+<h3 id="3-ringkasan-alur-kerja-interaksi">3. Ringkasan Alur Kerja Interaksi</h3>
+<ol>
+<li><strong>Persiapan</strong>: Aplikasi berjalan via <code>mulai()</code>, objek gambar dimuat, dan mode interaksi rotasi diaktifkan (<code>tipeDrag = 4</code>).</li>
+<li><strong>Pembaruan Berkelanjutan</strong>: Pada setiap <em>frame</em> di fungsi <code>update()</code>:
+<ul>
+<li>Layar dibersihkan terlebih dahulu dengan <code>bl()</code>.</li>
+<li>Ketika mouse atau jari diseret di mana saja pada kanvas, nilai sudut <code>rotasi</code> roket diperbarui oleh Basik.</li>
+<li>Gambar <code>roket</code> dirender ke layar sesuai posisi dan rotasinya.</li>
+<li>Petunjuk teks dicetak di bagian atas kanvas.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="4-hasil-yang-diharapkan">4. Hasil yang Diharapkan</h3>
+<p>Saat kode ini dijalankan:</p>
+<ul>
+<li>Gambar roket akan muncul di tengah-kiri layar pada posisi (320, 240).</li>
+<li>Teks petunjuk muncul di sudut kiri atas layar.</li>
+<li>Setiap kali Anda menekan dan menggeser mouse/sentuhan di area kanvas mana pun, gambar roket akan berputar secara halus mengikuti gerakan seret Anda.</li>
+</ul>
+<hr>
+<h2 id="5-penutup">5. Penutup</h2>
+<p>Dengan kode dan langkah-langkah di atas, Kita telah mempelajari cara menggabungkan objek gambar dengan interaksi <em>drag</em> pada BASIK. Properti <code>tipeDrag = 4</code> memungkinkan roket diputar dari mana saja di kanvas, tanpa harus menekan langsung objeknya.</p>
+<p>Cobalah kembangkan sendiri dengan mengubah gambar, ukuran kanvas, atau titik poros rotasi, dll untuk memahami pengaruh setiap pengaturan.</p>
+
+
+	</div>
+</body>
+
+</html>

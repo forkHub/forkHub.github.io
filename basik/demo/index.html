@@ -77,6 +77,33 @@
     </section>
   
     <section>
+      <h2><a href="../demo/drag_remote/"></a></h2>
+      <p><a href="../">Beranda</a></p>
+<h1 id="tutorial-memutar-objek-roket-secara-interaktif-dengan-basik">Tutorial: Memutar Objek Roket Secara Interaktif dengan Basik</h1>
+<p>Tutorial ini membahas cara membuat aplikasi visual sederhana di mana sebuah objek gambar roket diposisikan di layar dan dapat diputar rotasinya hanya dengan melakukan aksi <em>drag</em> (menyeret kursor mouse atau sentuhan) di area kanvas mana saja.</p>
+<hr>
+<h3 id="1-kode-program-utuh">1. Kode Program Utuh</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">320</span>, <span style="color:#ae81ff">240</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">16</span>, <span style="color:#ae81ff">16</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Drag dimana saja untuk memutar roket&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);  
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="2-bedah-kode-langkah-demi-langkah">2. Bedah Kode Langkah demi Langkah</h3>
+<h4 id="tahap-1-inisialisasi-aplikasi-dan-memuat-aset">Tahap 1: Inisialisasi Aplikasi dan Memuat Aset</h4>
+<ul>
+<li>
+<p><strong><code>mulai();</code></strong>
+Perintah awal yang wajib dipanggil untuk memulai dan menginisialisasi aplikasi Basik. Secara otomatis, Basik akan menyiapkan area kanvas dengan ukuran default 800×600 piksel.</p>
+    </section>
+  
+    <section>
       <h2><a href="../demo/gravitasi/"></a></h2>
       <p><a href="../">Beranda</a></p>
 <h1 id="tutorial-basik-membuat-simulasi-bola-memantul-dengan-efek-gravitasi">Tutorial Basik: Membuat Simulasi Bola Memantul dengan Efek Gravitasi</h1>
