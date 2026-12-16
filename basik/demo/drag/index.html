@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h3 id="tutorial-basik-membuat-roket-interaktif-yang-bisa-digeser-dengan-mouse"><strong>Tutorial BASIK: Membuat Roket Interaktif yang Bisa Digeser dengan Mouse</strong></h3>
+<p>Tutorial ini membahas cara membuat aplikasi interaktif sederhana menggunakan BASIK, di mana sebuah <strong>objek gambar roket dapat digeser secara bebas (<em>drag</em>) menggunakan mouse</strong> di atas kanvas.</p>
+<p>Berikut adalah kode lengkap yang digunakan:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">400</span>, <span style="color:#ae81ff">300</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Geser roket dengan mouse&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);  
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="penjelasan-kode-langkah-demi-langkah"><strong>Penjelasan Kode Langkah demi Langkah</strong></h3>
+<h4 id="1-inisialisasi-aplikasi-dan-objek-gambar"><strong>1. Inisialisasi Aplikasi dan Objek Gambar</strong></h4>
+<ul>
+<li><strong><code>mulai();</code></strong><br>
+Perintah awal untuk <strong>memulai dan menyiapkan aplikasi BASIK</strong> beserta kanvas layarnya.</li>
+<li><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong><br>
+Fungsi <strong><code>muatGambar()</code></strong> memuat berkas gambar roket dari folder aset dan menyimpannya ke dalam variabel objek <code>Gambar</code>. Dengan memuatnya sebagai objek <code>Gambar</code>, kita mendapatkan akses ke berbagai properti dan fitur interaktif seperti rotasi, transparansi, hingga pengaturan <em>drag</em>.</li>
+<li><strong><code>posisiGambar(roket, 400, 300);</code></strong><br>
+Menentukan <strong>titik koordinat awal</strong> untuk objek <code>roket</code> pada layar, yaitu koordinat <strong>X = 400</strong> dan <strong>Y = 300</strong>.</li>
+</ul>
+<hr>
+<h4 id="2-mengaktifkan-fitur-interaksi-drag"><strong>2. Mengaktifkan Fitur Interaksi Drag</strong></h4>
+<ul>
+<li><strong><code>roket.tipeDrag = 1;</code></strong><br>
+Properti <strong><code>tipeDrag</code></strong> milik objek <code>Gambar</code> digunakan untuk menentukan mode interaksi mouse/sentuhan. Mengisinya dengan <strong>nilai <code>1</code></strong> mengaktifkan mode <strong>geser (<em>drag</em>)</strong>, sehingga pengguna dapat mengklik/menahan gambar dan memindahkannya ke mana saja.</li>
+</ul>
+<hr>
+<h4 id="3-loop-utama-pembaruan-tampilan-"><strong>3. Loop Utama Pembaruan Tampilan (<code>update</code>)</strong></h4>
+<p>Fungsi <strong><code>update()</code></strong> adalah fungsi khusus BASIK yang akan <strong>dijalankan secara otomatis dan terus-menerus pada setiap pembaruan layar (<em>frame</em>)</strong>.</p>
+<p>Di dalam fungsi ini terdapat tiga perintah utama:</p>
+<ol>
+<li><strong><code>bl();</code></strong><br>
+Singkatan dari <strong><code>bersihkanLayar()</code></strong>, berfungsi menghapus isi kanvas pada setiap pembaruan <em>frame</em>. Langkah ini wajib dilakukan agar pergerakan roket terlihat mulus dan tidak meninggalkan jejak visual dari posisi <em>frame</em> sebelumnya.</li>
+<li><strong><code>stempel(roket);</code></strong><br>
+Menggambar atau <strong>menstempel objek <code>roket</code></strong> pada posisi koordinat aktifnya di layar. Ketika roket digeser oleh mouse, koordinat internalnya diperbarui otomatis dan perintah ini menggambarkannya di posisi baru.</li>
+<li><strong><code>tulis(&quot;Geser roket dengan mouse&quot;, 10, 20);</code></strong><br>
+Menampilkan <strong>teks instruksi</strong> di atas kanvas pada koordinat <strong>X = 10</strong> dan <strong>Y = 20</strong>.</li>
+</ol>
+<hr>
+<h3 id="-tantangan-eksperimen-singkat"><strong>🚀 Tantangan Eksperimen Singkat</strong></h3>
+<p>Cobalah beberapa variasi ini untuk melatih pemahamanmu:</p>
+<ol>
+<li><strong>Ubah Posisi Awal:</strong> Ganti angka pada <code>posisiGambar(roket, 400, 300)</code> menjadi <code>posisiGambar(roket, 100, 100)</code> untuk melihat perubahan titik kemunculan awal roket.</li>
+<li><strong>Ubah Mode Drag:</strong> Coba ganti <code>roket.tipeDrag = 1;</code> menjadi <code>roket.tipeDrag = 2;</code> untuk mengubah mode interaksinya menjadi rotasi gambar saat di-drag.</li>
+</ol>
+
+
+	</div>
+</body>
+
+</html>

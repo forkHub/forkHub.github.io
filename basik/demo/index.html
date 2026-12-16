@@ -77,6 +77,44 @@
     </section>
   
     <section>
+      <h2><a href="../demo/drag/"></a></h2>
+      <p><a href="../">Beranda</a></p>
+<h3 id="tutorial-basik-membuat-roket-interaktif-yang-bisa-digeser-dengan-mouse"><strong>Tutorial BASIK: Membuat Roket Interaktif yang Bisa Digeser dengan Mouse</strong></h3>
+<p>Tutorial ini membahas cara membuat aplikasi interaktif sederhana menggunakan BASIK, di mana sebuah <strong>objek gambar roket dapat digeser secara bebas (<em>drag</em>) menggunakan mouse</strong> di atas kanvas.</p>
+<p>Berikut adalah kode lengkap yang digunakan:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">400</span>, <span style="color:#ae81ff">300</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Geser roket dengan mouse&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);  
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="penjelasan-kode-langkah-demi-langkah"><strong>Penjelasan Kode Langkah demi Langkah</strong></h3>
+<h4 id="1-inisialisasi-aplikasi-dan-objek-gambar"><strong>1. Inisialisasi Aplikasi dan Objek Gambar</strong></h4>
+<ul>
+<li><strong><code>mulai();</code></strong><br>
+Perintah awal untuk <strong>memulai dan menyiapkan aplikasi BASIK</strong> beserta kanvas layarnya.</li>
+<li><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong><br>
+Fungsi <strong><code>muatGambar()</code></strong> memuat berkas gambar roket dari folder aset dan menyimpannya ke dalam variabel objek <code>Gambar</code>. Dengan memuatnya sebagai objek <code>Gambar</code>, kita mendapatkan akses ke berbagai properti dan fitur interaktif seperti rotasi, transparansi, hingga pengaturan <em>drag</em>.</li>
+<li><strong><code>posisiGambar(roket, 400, 300);</code></strong><br>
+Menentukan <strong>titik koordinat awal</strong> untuk objek <code>roket</code> pada layar, yaitu koordinat <strong>X = 400</strong> dan <strong>Y = 300</strong>.</li>
+</ul>
+<hr>
+<h4 id="2-mengaktifkan-fitur-interaksi-drag"><strong>2. Mengaktifkan Fitur Interaksi Drag</strong></h4>
+<ul>
+<li><strong><code>roket.tipeDrag = 1;</code></strong><br>
+Properti <strong><code>tipeDrag</code></strong> milik objek <code>Gambar</code> digunakan untuk menentukan mode interaksi mouse/sentuhan. Mengisinya dengan <strong>nilai <code>1</code></strong> mengaktifkan mode <strong>geser (<em>drag</em>)</strong>, sehingga pengguna dapat mengklik/menahan gambar dan memindahkannya ke mana saja.</li>
+</ul>
+<hr>
+<h4 id="3-loop-utama-pembaruan-tampilan-"><strong>3. Loop Utama Pembaruan Tampilan (<code>update</code>)</strong></h4>
+<p>Fungsi <strong><code>update()</code></strong> adalah fungsi khusus BASIK yang akan <strong>dijalankan secara otomatis dan terus-menerus pada setiap pembaruan layar (<em>frame</em>)</strong>.</p>
+    </section>
+  
+    <section>
       <h2><a href="../demo/drag_remote/"></a></h2>
       <p><a href="../">Beranda</a></p>
 <h1 id="tutorial-memutar-objek-roket-secara-interaktif-dengan-basik">Tutorial: Memutar Objek Roket Secara Interaktif dengan Basik</h1>
