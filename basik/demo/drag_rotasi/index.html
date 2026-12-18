@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h3 id="-tutorial-rotasi-objek-gambar-dengan-mouse-di-basik">🚀 Tutorial: Rotasi Objek Gambar dengan Mouse di BASIK</h3>
+<p>Tutorial ini menjelaskan cara membuat objek gambar (roket) yang dapat diputar secara interaktif menggunakan gerakan mouse.</p>
+<hr>
+<p>Berikut adalah kode lengkap yang digunakan:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">260</span>, <span style="color:#ae81ff">220</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pusatGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">32</span>, <span style="color:#ae81ff">46</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//game loop
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Putar roket dengan mouse&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="1-alur-eksekusi-program">1. Alur Eksekusi Program</h3>
+<p>Program BASIK dieksekusi melalui dua tahap utama:</p>
+<ol>
+<li>
+<p><strong>Fase Inisialisasi (Dijalankan Sekali di Awal)</strong></p>
+<ul>
+<li>Program menginisialisasi kanvas layar melalui <code>mulai()</code>.</li>
+<li>File gambar dimuat dari folder aset dengan <code>muatGambar()</code>.</li>
+<li>Mode interaksi disetel ke <code>tipeDrag = 2</code> untuk mengaktifkan fungsi rotasi.</li>
+<li>Koordinat posisi awal dan titik pusat rotasi diatur menggunakan <code>posisiGambar()</code> dan <code>pusatGambar()</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Fase Loop Utama (<code>function update()</code>)</strong></p>
+<ul>
+<li>Fungsi <code>update()</code> dipanggil secara otomatis oleh sistem secara berulang-ulang pada setiap frame.</li>
+<li>Di dalam fungsi <code>update()</code>, terjadi 3 langkah rutin:
+<ol>
+<li>Layar dibersihkan dengan <code>bl()</code> agar tampilan frame sebelumnya tidak menumpuk.</li>
+<li>Gambar roket digambar ulang ke kanvas sesuai sudut rotasi terkini menggunakan <code>stempel()</code>.</li>
+<li>Teks petunjuk ditulis ke layar dengan <code>tulis()</code>.</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="2-penjelasan-kode-baris-demi-baris">2. Penjelasan Kode Baris demi Baris</h3>
+<ul>
+<li>
+<p><strong><code>mulai();</code></strong><br>
+Menyiapkan kanvas utama untuk aplikasi BASIK.</p>
+</li>
+<li>
+<p><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong><br>
+Memuat file gambar <code>&quot;roket&quot;</code> dari folder <code>asset</code> dan menyimpannya ke dalam variabel objek <code>roket</code>.</p>
+</li>
+<li>
+<p><strong><code>roket.tipeDrag = 2;</code></strong><br>
+Mengatur properti rotasi saat objek di-<em>drag</em> dengan mouse. Nilai <code>1</code> digunakan untuk menggeser posisi objek, sedangkan nilai <code>2</code> digunakan untuk memutar objek.</p>
+</li>
+<li>
+<p><strong><code>posisiGambar(roket, 260, 220);</code></strong><br>
+Menentukan posisi koordinat gambar roket pada layar.</p>
+</li>
+<li>
+<p><strong><code>pusatGambar(roket, 32, 46);</code></strong><br>
+Menentukan titik poros rotasi (<code>pusatX</code> dan <code>pusatY</code>) agar roket berputar tepat di titik tengah/alasnya, bukan di sudut kiri atas gambar.</p>
+</li>
+<li>
+<p><strong><code>function update() { ... }</code></strong><br>
+Fungsi loop utama tempat logika animasi dan pembaruan layar dijalankan secara kontinu:</p>
+<ul>
+<li><strong><code>bl();</code></strong>: Singkatan dari <code>bersihkanLayar()</code>, menghapus frame sebelumnya.</li>
+<li><strong><code>stempel(roket);</code></strong>: Merender gambar roket ke kanvas.</li>
+<li><strong><code>tulis(&quot;Putar roket dengan mouse&quot;, 10, 20);</code></strong>: Menampilkan teks di posisi koordinat (10, 20).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>🎯 Coba kembangkan sendiri dengan menambahkan <strong>objek kedua yang bisa digeser (bukan diputar)</strong> untuk membandingkan perbedaan <code>tipeDrag = 1</code> dan <code>tipeDrag = 2</code> dalam satu layar</p>
+
+
+	</div>
+</body>
+
+</html>
