@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<p><a href="../../">Beranda</a></p>
+<h1 id="tutorial-pemrograman-basik-membuat-tampilan-luar-angkasa">Tutorial Pemrograman BASIK: Membuat Tampilan Luar Angkasa</h1>
+<p>Panduan ini akan membahas cara menyusun tampilan visual bertema luar angkasa menggunakan BASIK.</p>
+<p>Dalam tutorial ini, kita akan membuat tampilan yang terdiri dari gambar latar belakang bintang, beberapa objek bintang yang tersebar, serta sebuah roket yang diatur ukuran dan kemiringannya.</p>
+<p>Pendekatan tutorial ini berfokus pada logika dan keterbacaan kode agar kamu dapat memahami fungsi setiap perintah secara intuitif.</p>
+<hr>
+<h2 id="kode-program-utuh">Kode Program Utuh</h2>
+<p>Berikut adalah kode JavaScript utuh menggunakan framework BASIK yang akan kita bahas:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bg</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bg_bintang&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">bintang</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bintang&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ukuranGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">100</span>, <span style="color:#ae81ff">200</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">rotasi</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">45</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bg</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">100</span>, <span style="color:#ae81ff">100</span>);	
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">400</span>, <span style="color:#ae81ff">300</span>);	
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">600</span>, <span style="color:#ae81ff">250</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">bintang</span>, <span style="color:#ae81ff">600</span>, <span style="color:#ae81ff">400</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">160</span>, <span style="color:#ae81ff">120</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h2 id="breakdown-perintah-dan-alur-kerja-kode">Breakdown Perintah dan Alur Kerja Kode</h2>
+<p>Untuk memahami alur kerja program di atas, mari kita bedah baris demi baris berdasarkan fungsinya:</p>
+<h3 id="1-inisialisasi-aplikasi-mulai">1. Inisialisasi Aplikasi (<code>mulai()</code>)</h3>
+<ul>
+<li><strong><code>mulai();</code></strong>
+Perintah ini adalah langkah dasar untuk mengawali dan menjalankan aplikasi BASIK. Saat dipanggil, BASIK secara otomatis menyiapkan kanvas tempat objek visual digambarkan (secara bawaan berukuran panjang 800 piksel dan lebar 600 piksel dengan mode layar penuh).</li>
+</ul>
+<h3 id="2-pemuatan-aset-gambar-muatgambar">2. Pemuatan Aset Gambar (<code>muatGambar()</code>)</h3>
+<ul>
+<li><strong><code>let bg = muatGambar(&quot;bg_bintang&quot;);</code></strong>
+Fungsi <code>muatGambar()</code> bertugas memuat file gambar dari direktori aset proyek ke dalam memori aplikasi. Hasil dari perintah ini disimpan ke dalam variabel <code>bg</code> sebagai sebuah <strong>objek Gambar</strong>. Pada baris ini, kita memuat gambar latar belakang bernama <code>&quot;bg_bintang&quot;</code>.</li>
+<li><strong><code>let bintang = muatGambar(&quot;bintang&quot;);</code></strong>
+Fungsi ini memuat aset gambar bernama <code>&quot;bintang&quot;</code> dan menyimpannya ke dalam variabel <code>bintang</code>. Dengan menyimpannya ke dalam variabel, kita dapat menstempel gambar bintang tersebut berkali-kali di berbagai posisi kanvas tanpa harus memuat ulang dari berkas file.</li>
+<li><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong>
+Memuat aset gambar <code>&quot;roket&quot;</code> dan menyimpannya ke dalam variabel <code>roket</code>. Memuat gambar ke dalam objek variabel terlebih dahulu sangat penting jika kita ingin mengubah properti khusus seperti ukuran atau rotasinya sebelum digambarkan ke layar.</li>
+</ul>
+<h3 id="3-manipulasi-properti-objek-gambar">3. Manipulasi Properti Objek Gambar</h3>
+<ul>
+<li><strong><code>ukuranGambar(roket, 100, 200);</code></strong>
+Perintah <code>ukuranGambar()</code> digunakan untuk menyesuaikan dimensi panjang dan lebar dari suatu objek gambar.
+<ul>
+<li>Parameter pertama (<code>roket</code>) adalah objek gambar yang akan diubah ukurannya.</li>
+<li>Parameter kedua (<code>100</code>) menentukan panjang gambar dalam piksel.</li>
+<li>Parameter ketiga (<code>200</code>) menentukan lebar gambar dalam piksel.</li>
+</ul>
+</li>
+<li><strong><code>roket.rotasi = 45;</code></strong>
+Setiap objek <code>Gambar</code> pada BASIK memiliki properti <code>rotasi</code> untuk mengatur derajat kemiringan objek. Nilai <code>45</code> memutar objek roket searah jarum jam sebesar 45 derajat dari posisi aslinya (rentang nilai rotasi berada di antara 0 hingga 360 derajat).</li>
+</ul>
+<h3 id="4-fungsi-pembaruan-layar-function-update">4. Fungsi Pembaruan Layar (<code>function update()</code>)</h3>
+<ul>
+<li><strong><code>function update() { ... }</code></strong>
+Di dalam BASIK, <code>update</code> merupakan fungsi penangan kejadian (<strong>event handler</strong>) khusus yang dijalankan secara otomatis dan terus-menerus setiap kali aplikasi melakukan pembaruan tampilan (<strong>frame update</strong>). Seluruh Perintah untuk menggambar objek ke layar diletakkan di dalam blok fungsi ini.</li>
+</ul>
+<h3 id="5-menstempel-gambar-ke-kanvas-stempel">5. Menstempel Gambar ke Kanvas (<code>stempel()</code>)</h3>
+<ul>
+<li><strong><code>stempel(bg);</code></strong>
+Fungsi <code>stempel()</code> digunakan untuk menampilkan gambar ke atas kanvas. Jika koordinat posisi tidak ditentukan secara eksplisit, gambar <code>bg</code> akan ditempatkan menutupi area kanvas bawaan.</li>
+<li><strong><code>stempel(bintang, 100, 100);</code></strong>
+Menstempel objek <code>bintang</code> pada posisi koordinat horizontal <strong>x = 100</strong> dan vertikal <strong>y = 100</strong>.</li>
+<li><strong><code>stempel(bintang, 400, 300);</code></strong>
+Menstempel objek <code>bintang</code> kedua pada posisi koordinat <strong>x = 400</strong> dan <strong>y = 300</strong>.</li>
+<li><strong><code>stempel(bintang, 600, 250);</code></strong>
+Menstempel objek <code>bintang</code> ketiga pada posisi koordinat <strong>x = 600</strong> dan <strong>y = 250</strong>.</li>
+<li><strong><code>stempel(bintang, 600, 400);</code></strong>
+Menstempel objek <code>bintang</code> keempat pada posisi koordinat <strong>x = 600</strong> dan <strong>y = 400</strong>.</li>
+<li><strong><code>stempel(roket, 160, 120);</code></strong>
+Menstempel objek <code>roket</code> (yang ukurannya telah diubah menjadi 100x200 dan diputar 45 derajat) pada koordinat <strong>x = 160</strong> dan <strong>y = 120</strong>.</li>
+</ul>
+<hr>
+<h2 id="konsep-penting-dalam-pemrograman-basik">Konsep Penting dalam Pemrograman BASIK</h2>
+<ol>
+<li>
+<p><strong>Urutan Penempelan Layering</strong>
+Proses penggambaran dilakukan secara berurutan dari atas ke bawah di dalam fungsi <code>update()</code>. Oleh karena itu, perintah <code>stempel(bg)</code> dipanggil paling awal agar berada di lapisan paling belakang, kemudian ditimpa oleh objek <code>bintang</code> dan <code>roket</code> di atasnya.</p>
+</li>
+<li>
+<p><strong>Perbedaan Penstempelan Teks vs Objek Gambar</strong>
+BASIK memungkinkan penstempelan langsung menggunakan nama file string (misalnya <code>stempel(&quot;roket&quot;, x, y)</code>) untuk kemudahan pemula. Namun, jika kamu membutuhkan kontrol lebih seperti rotasi dan pengubahan ukuran, penggunaan fungsi <code>muatGambar()</code> untuk membuat objek gambar adalah metode yang direkomendasikan.</p>
+</li>
+</ol>
+<hr>
+<h2 id="tantangan-praktis-hands-on-challenge">Tantangan Praktis (Hands-on Challenge)</h2>
+<p>Cobalah ubah beberapa bagian kode ini untuk melihat hasilnya secara langsung:</p>
+<ul>
+<li>Ubah nilai <code>roket.rotasi = 45;</code> menjadi <code>90</code> atau <code>180</code> untuk mengubah arah hadap roket.</li>
+<li>Tambahkan satu baris <code>stempel(bintang, 200, 450);</code> di dalam fungsi <code>update()</code> untuk menambah bintang di area bawah.</li>
+<li>Sesuaikan ukuran roket menjadi simetris dengan <code>ukuranGambar(roket, 150, 150);</code>.</li>
+</ul>
+
+
+	</div>
+</body>
+
+</html>

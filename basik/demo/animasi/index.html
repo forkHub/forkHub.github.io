@@ -17,12 +17,12 @@
 	<div class="container">
 		
 <p><a href="../../">Beranda</a></p>
-<h4 id="tutorial-pemrograman-basik-membuat-efek-animasi-asap"><strong>Tutorial Pemrograman Basik: Membuat Efek Animasi Asap</strong></h4>
+<h1 id="tutorial-pemrograman-basik-membuat-efek-animasi-asap"><strong>Tutorial Pemrograman Basik: Membuat Efek Animasi Asap</strong></h1>
 <hr>
-<h5 id="1-gambaran-hasil-akhir-bottom-line-up-front"><strong>1. Gambaran Hasil Akhir (Bottom Line Up Front)</strong></h5>
+<h2 id="1-gambaran-hasil-akhir-bottom-line-up-front"><strong>1. Gambaran Hasil Akhir (Bottom Line Up Front)</strong></h2>
 <p>Tujuan utama dari potongan kode ini adalah untuk membuat <strong>efek animasi asap</strong> yang bergerak secara berulang (<em>looping</em>) secara terus-menerus di atas kanvas. Program ini memuat dua aset animasi spritesheet, mengatur ukuran serta posisi horizontalnya secara berdampingan, lalu memperbarui frame animasi secara otomatis pada setiap siklus pembaruan layar (<em>screen update</em>).</p>
 <hr>
-<h5 id="2-konsep-dasar-mental-model"><strong>2. Konsep Dasar (Mental Model)</strong></h5>
+<h2 id="2-konsep-dasar-mental-model"><strong>2. Konsep Dasar (Mental Model)</strong></h2>
 <p>Sebelum membedah kode baris demi baris, mari pahami logika di balik animasi digital. Animasi komputer bekerja mirip dengan buku tumpuk gambar (<em>flipbook</em>). Agar gambar terlihat bergerak secara halus tanpa meninggalkan jejak noda dari gambar sebelumnya, sistem harus melakukan tiga langkah utama dalam fungsi perulangan:</p>
 <ol>
 <li><strong>Membersihkan kanvas</strong> dari gambar frame sebelumnya.</li>
@@ -30,7 +30,7 @@
 <li><strong>Menstempel (menggambar ulang)</strong> aset gambar pada posisi yang ditentukan.</li>
 </ol>
 <hr>
-<h5 id="3-bedah-kode-baris-demi-baris"><strong>3. Bedah Kode Baris demi Baris</strong></h5>
+<h2 id="3-bedah-kode-baris-demi-baris"><strong>3. Bedah Kode Baris demi Baris</strong></h2>
 <p>Berikut adalah alur kode lengkap yang kamu miliki, dibagi menjadi tiga bagian utama agar mudah dipahami:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// --- BAGIAN 1: INISIALISASI &amp; PERSIAPAN ASET ---
 </span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
@@ -61,8 +61,9 @@
 </span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">asap</span>);
 </span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">asap2</span>);
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:</p>
-<h6 id="bagian-1-inisialisasi-dan-penyiapan-objek-gambar"><strong>Bagian 1: Inisialisasi dan Penyiapan Objek Gambar</strong></h6>
+</span></span></code></pre></div><hr>
+<h2 id="berikut-penjelasan-mendalam-mengenai-fungsi-tiap-baris-perintahnya">Berikut penjelasan mendalam mengenai fungsi tiap baris perintahnya:</h2>
+<h3 id="bagian-1-inisialisasi-dan-penyiapan-objek-gambar"><strong>Bagian 1: Inisialisasi dan Penyiapan Objek Gambar</strong></h3>
 <ul>
 <li><strong><code>mulai();</code></strong><br>
 Perintah awal yang wajib dipanggil untuk menginisialisasi dan menjalankan aplikasi kanvas pada Basik.</li>
@@ -80,12 +81,12 @@ Menyesuaikan dimensi tampilan objek <code>asap2</code> agar sama persis dengan o
 <li><strong><code>asap2.x = 400;</code></strong><br>
 Menentukan posisi horizontal objek <code>asap2</code> pada koordinat X = 400 piksel, sehingga kedua animasi asap berdiri berdampingan secara terpisah.</li>
 </ul>
-<h6 id="bagian-2-variabel-pengontrol-frame"><strong>Bagian 2: Variabel Pengontrol Frame</strong></h6>
+<h3 id="bagian-2-variabel-pengontrol-frame"><strong>Bagian 2: Variabel Pengontrol Frame</strong></h3>
 <ul>
 <li><strong><code>let frame = 0;</code></strong><br>
 Variabel penanda (<em>state</em>) untuk mencatat nomor urutan gambar animasi (<em>frame index</em>) yang sedang aktif. Nilai awalnya dimulai dari angka 0.</li>
 </ul>
-<h6 id="bagian-3-fungsi-perulangan-animasi-"><strong>Bagian 3: Fungsi Perulangan Animasi (<code>update</code>)</strong></h6>
+<h3 id="bagian-3-fungsi-perulangan-animasi-"><strong>Bagian 3: Fungsi Perulangan Animasi (<code>update</code>)</strong></h3>
 <ul>
 <li><strong><code>function update() { ... }</code></strong><br>
 Di dalam Basik, <code>update()</code> adalah fungsi <em>event handler</em> khusus yang dipanggil secara otomatis oleh sistem pada setiap pembaruan layar.</li>
@@ -101,61 +102,28 @@ Mengubah properti <code>.frame</code> pada objek <code>asap</code> dan <code>asa
 Mencetak atau menggambar objek <code>asap</code> dan <code>asap2</code> ke layar sesuai dengan koordinat posisi <code>x</code> dan nomor <code>frame</code> yang sudah ditentukan.</li>
 </ul>
 <hr>
-<h5 id="4-ringkasan-perintah--properti-basik"><strong>4. Ringkasan Perintah &amp; Properti Basik</strong></h5>
+<h3 id="4-ringkasan-perintah--properti-basik"><strong>4. Ringkasan Perintah &amp; Properti Basik</strong></h3>
 <p>Berikut adalah ringkasan daftar fungsi dan properti yang digunakan dalam program ini:</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">Perintah / Properti</th>
-					<th style="text-align: left">Jenis</th>
-					<th style="text-align: left">Fungsi Utama dalam Kode</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong><code>mulai()</code></strong></td>
-					<td style="text-align: left">Perintah Utama</td>
-					<td style="text-align: left">Memulai aplikasi dan membuat kanvas Basik.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>muatAnimasi(url, pjg, lbr)</code></strong></td>
-					<td style="text-align: left">Perintah Gambar</td>
-					<td style="text-align: left">Memuat aset gambar animasi/spritesheet.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>ukuranGambar(gbr, pjg, lbr)</code></strong></td>
-					<td style="text-align: left">Perintah Gambar</td>
-					<td style="text-align: left">Mengatur dimensi panjang dan lebar tampilan objek gambar.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>bl()</code> / <code>bersihkanLayar()</code></strong></td>
-					<td style="text-align: left">Perintah Tampilan</td>
-					<td style="text-align: left">Membersihkan area kanvas agar gambar tidak menumpuk.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>stempel(gbr)</code></strong></td>
-					<td style="text-align: left">Perintah Gambar</td>
-					<td style="text-align: left">Menstempel/menggambar objek gambar ke layar.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>update()</code></strong></td>
-					<td style="text-align: left">Event Handler</td>
-					<td style="text-align: left">Fungsi otomatis yang dipanggil tiap kali layar diperbarui.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>.x</code></strong></td>
-					<td style="text-align: left">Properti Objek</td>
-					<td style="text-align: left">Mengatur/membaca koordinat posisi horizontal objek.</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong><code>.frame</code></strong></td>
-					<td style="text-align: left">Properti Objek</td>
-					<td style="text-align: left">Mengatur/membaca nomor indeks frame animasi yang aktif.</td>
-			</tr>
-	</tbody>
-</table>
+<ul>
+<li><strong><code>mulai()</code></strong><br>
+Memulai aplikasi dan membuat kanvas Basik.</li>
+<li><strong><code>muatAnimasi(url, pjg, lbr)</code></strong><br>
+Memuat aset gambar animasi/spritesheet.</li>
+<li><strong><code>ukuranGambar(gbr, pjg, lbr)</code></strong><br>
+Mengatur dimensi panjang dan lebar tampilan objek gambar.</li>
+<li><strong><code>bl()</code> / <code>bersihkanLayar()</code></strong><br>
+Membersihkan area kanvas agar gambar tidak menumpuk.</li>
+<li><strong><code>stempel(gbr)</code></strong><br>
+Menstempel/menggambar objek gambar ke layar.</li>
+<li><strong><code>update()</code></strong><br>
+Fungsi otomatis yang dipanggil tiap kali layar diperbarui.</li>
+<li><strong><code>.x</code></strong><br>
+Mengatur/membaca koordinat posisi horizontal objek.</li>
+<li><strong><code>.frame</code></strong><br>
+Mengatur/membaca nomor indeks frame animasi yang aktif.</li>
+</ul>
 <hr>
-<h5 id="5-tantangan-eksperimen-mandiri-hands-on-challenge"><strong>5. Tantangan Eksperimen Mandiri (Hands-On Challenge)</strong></h5>
+<h3 id="5-tantangan-eksperimen-mandiri-hands-on-challenge"><strong>5. Tantangan Eksperimen Mandiri (Hands-On Challenge)</strong></h3>
 <p>Coba lakukan beberapa variasi berikut untuk melatih pemahamanmu:</p>
 <ol>
 <li><strong>Perbedaan Kecepatan Animasi:</strong><br>
