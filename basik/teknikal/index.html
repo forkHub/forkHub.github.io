@@ -59,6 +59,15 @@ Mode yang dipakai: 1 bila ingin full-screen atau 0 bila ingin kanvas apa adanya.
     </section>
   
     <section>
+      <h2><a href="../teknikal/drag/"></a></h2>
+      <h1 id="panduan-lengkap-fitur-built-in-drag-gambar-di-basik">Panduan Lengkap Fitur Built-in Drag Gambar di BASIK</h1>
+<p><strong>Bottom Line Up Front (BLUF):</strong> Framework <strong>BASIK</strong> menyediakan fasilitas penanganan <em>drag</em> bawaan (<em>built-in</em>) langsung pada objek <code>Gambar</code>, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti <code>tipeDrag</code> pada objek <code>Gambar</code>, gambar dapat menggeser posisinya atau memutar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.</p>
+<hr>
+<h3 id="mengapa-fitur-built-in-drag-di-basik-sangat-membantu">Mengapa Fitur Built-in Drag di BASIK Sangat Membantu?</h3>
+<p>Saat membuat gim atau aplikasi interaktif 2D, interaksi menyeret (<em>drag and drop</em>) atau mengarahkan objek ke kursor merupakan fitur yang sangat sering digunakan. Jika dibangun secara manual dari awal, pengembang harus mencatat koordinat kursor saat klik dimulai, menghitung selisih pergerakan mouse setiap <em>frame</em>, dan memperbarui koordinat objek secara manual.</p>
+    </section>
+  
+    <section>
       <h2><a href="../teknikal/objek-gambar/"></a></h2>
       <p><a href="../">Beranda</a></p>
 <h1 id="-gambar-sebagai-object">📝 Gambar sebagai object</h1>
@@ -75,7 +84,7 @@ Mode yang dipakai: 1 bila ingin full-screen atau 0 bila ingin kanvas apa adanya.
 <li><strong>rotasi</strong> (<code>number</code>): Rotasi (0 - 360)</li>
 <li><strong>diDrag</strong> (<code>boolean</code>): Apakah gambar sedang di-drag</li>
 <li><strong>diTekan</strong> / <strong>ditekan</strong> (<code>boolean</code>): Apakah gambar sedang ditekan oleh mouse/jari</li>
-<li><strong>tipeDrag</strong> (<code>number</code>): Tipe drag (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh, 4 = rotasi tanpa sentuh)</li>
+<li><strong>tipeDrag</strong> (<code>number</code>): Tipe drag (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh object gambar, 4 = rotasi tanpa sentuh object gambar)</li>
 <li><strong>dimuat</strong> (<code>boolean</code>): Apakah gambar sudah selesai dimuat</li>
 <li><strong>frame</strong> (<code>number</code>): Nomor frame aktif, bila gambar berupa animasi spritesheet</li>
 <li><strong>panjangFrame</strong> (<code>number</code>): Panjang dari tiap frame dalam animasi, bila gambar berupa animasi spritesheet</li>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<h1 id="panduan-lengkap-fitur-built-in-drag-gambar-di-basik">Panduan Lengkap Fitur Built-in Drag Gambar di BASIK</h1>
+<p><strong>Bottom Line Up Front (BLUF):</strong> Framework <strong>BASIK</strong> menyediakan fasilitas penanganan <em>drag</em> bawaan (<em>built-in</em>) langsung pada objek <code>Gambar</code>, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti <code>tipeDrag</code> pada objek <code>Gambar</code>, gambar dapat menggeser posisinya atau memutar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.</p>
+<hr>
+<h3 id="mengapa-fitur-built-in-drag-di-basik-sangat-membantu">Mengapa Fitur Built-in Drag di BASIK Sangat Membantu?</h3>
+<p>Saat membuat gim atau aplikasi interaktif 2D, interaksi menyeret (<em>drag and drop</em>) atau mengarahkan objek ke kursor merupakan fitur yang sangat sering digunakan. Jika dibangun secara manual dari awal, pengembang harus mencatat koordinat kursor saat klik dimulai, menghitung selisih pergerakan mouse setiap <em>frame</em>, dan memperbarui koordinat objek secara manual.</p>
+<p>BASIK menyederhanakan seluruh alur kerja tersebut. Dengan memanfaatkan objek <code>Gambar</code> yang dimuat via <code>muatGambar()</code>, perilaku <em>drag</em> dapat langsung diaktifkan cukup dengan menentukan mode interaksi yang diinginkan.</p>
+<hr>
+<h3 id="properti-utama-objek-gambar-terkait-fitur-drag">Properti Utama Objek <code>Gambar</code> Terkait Fitur Drag</h3>
+<p>Setiap objek <code>Gambar</code> di BASIK memiliki beberapa properti bawaan yang khusus menangani dan memantau status <em>drag</em>:</p>
+<ul>
+<li><strong>tipeDrag</strong>: Properti angka (<code>number</code>) untuk memilih mode <em>drag</em> bawaan yang ingin digunakan (nilai 1 hingga 4).</li>
+<li><strong>diDrag</strong>: Properti <em>boolean</em> yang bernilai <code>true</code> ketika gambar sedang dalam proses diseret/di-drag oleh pengguna.</li>
+<li><strong>diTekan</strong>: Properti <em>boolean</em> yang bernilai <code>true</code> ketika gambar sedang diklik atau disentuh.</li>
+<li><strong>dragAwalX</strong>: Menyimpan posisi koordinat X awal objek pada saat aksi <em>drag</em> mulai dilakukan.</li>
+<li><strong>dragAwalY</strong>: Menyimpan posisi koordinat Y awal objek pada saat aksi <em>drag</em> mulai dilakukan.</li>
+<li><strong>x</strong> dan <strong>y</strong>: Menyimpan koordinat posisi gambar di atas kanvas.</li>
+<li><strong>rotasi</strong>: Menyimpan derajat sudut putaran gambar (0 hingga 360 derajat).</li>
+</ul>
+<hr>
+<h3 id="4-pilihan-mode-tipedrag-yang-tersedia-di-basik">4 Pilihan Mode <code>tipeDrag</code> yang Tersedia di BASIK</h3>
+<p>BASIK menyediakan <strong>4 opsi nilai</strong> untuk properti <code>tipeDrag</code> pada objek <code>Gambar</code>:</p>
+<h4 id="1-mode-geser-dengan-sentuhan-tipedrag--1">1. Mode Geser dengan Sentuhan (<code>tipeDrag = 1</code>)</h4>
+<p>Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat <code>x</code> dan <code>y</code>) mengikuti pergerakan kursor mouse hanya ketika pengguna <strong>mengklik dan menekan</strong> gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur <em>drag and drop</em> elemen antarmuka (UI), <em>card game</em>, atau potongan <em>puzzle</em>.</p>
+<h4 id="2-mode-rotasi-dengan-sentuhan-tipedrag--2">2. Mode Rotasi dengan Sentuhan (<code>tipeDrag = 2</code>)</h4>
+<p>Ketika <code>tipeDrag</code> diisi nilai <code>2</code>, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar diklik dan diseret, posisi koordinat <code>x</code> dan <code>y</code> gambar tetap diam, namun nilai properti <code>rotasi</code> gambar akan berputar mengikuti arah drag kursor. Mode ini cocok untuk membuat kemudi setir, pengatur volume (<em>knob</em>), atau roda keberuntungan.</p>
+<h4 id="3-mode-geser-tanpa-sentuh-tipedrag--3">3. Mode Geser Tanpa Sentuh (<code>tipeDrag = 3</code>)</h4>
+<p>Mode ini membuat objek gambar selalu berpindah mengikuti posisi kursor secara otomatis tanpa perlu diklik terlebih dahulu. Begitu aplikasi berjalan, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Mode ini ideal untuk kursor kustom atau objek pengejar (<em>follower</em>).</p>
+<h4 id="4-mode-rotasi-tanpa-sentuh-tipedrag--4">4. Mode Rotasi Tanpa Sentuh (<code>tipeDrag = 4</code>)</h4>
+<p>Nilai <code>tipeDrag = 4</code> membuat gambar selalu memutar sudut rotasinya menghadap ke kursor mouse secara <em>real-time</em> tanpa perlu mengklik gambar. Sudut gambar akan terus berputar mengikuti pergerakan kursor. Mode ini sangat cocok untuk meriam pertahanan (<em>turret</em>), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.</p>
+<hr>
+<h3 id="fungsi-event--helper-pendukung-drag-di-basik">Fungsi Event &amp; Helper Pendukung Drag di BASIK</h3>
+<p>Selain properti pada objek <code>Gambar</code>, BASIK menyediakan event handler otomatis dan fungsi penolong untuk memantau aktivitas <em>drag</em> di tingkat aplikasi:</p>
+<ul>
+<li><strong>mouseMulaiDrag()</strong>: Fungsi event otomatis yang dipanggil oleh BASIK ketika pengguna mulai menyeret mouse.</li>
+<li><strong>mouseSelesaiDrag()</strong>: Fungsi event otomatis yang dipanggil oleh BASIK saat pengguna melepaskan drag mouse.</li>
+<li><strong>mouseDidrag()</strong>: Mengembalikan nilai <code>true</code> jika kursor mouse sedang dalam kondisi diseret.</li>
+<li><strong>mouseDragX()</strong>: Mengembalikan jarak pergeseran horizontal mouse dihitung dari titik awal drag.</li>
+<li><strong>mouseDragY()</strong>: Mengembalikan jarak pergeseran vertikal mouse dihitung dari titik awal drag.</li>
+<li><strong>mouseDragAwalX()</strong>: Mengembalikan koordinat X kursor mouse pada momen drag dimulai.</li>
+<li><strong>mouseDragAwalY()</strong>: Mengembalikan koordinat Y kursor mouse pada momen drag dimulai.</li>
+</ul>
+<hr>
+<h3 id="contoh-kode-lengkap">Contoh Kode Lengkap</h3>
+<p>Berikut contoh kode JavaScript lengkap menggunakan BASIK yang mendemonstrasikan keempat pilihan <code>tipeDrag</code> pada objek gambar:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// Memulai aplikasi kanvas BASIK berukuran 800x600 piksel
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>(<span style="color:#ae81ff">800</span>, <span style="color:#ae81ff">600</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Memuat objek Gambar dari folder aset
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">gbrGeser</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">gbrRotasi</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;koin&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">gbrFollow</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;bintang&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">gbrTurret</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;panah&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Menentukan posisi awal masing-masing gambar di kanvas
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">gbrGeser</span>, <span style="color:#ae81ff">150</span>, <span style="color:#ae81ff">200</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">gbrRotasi</span>, <span style="color:#ae81ff">350</span>, <span style="color:#ae81ff">200</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">gbrFollow</span>, <span style="color:#ae81ff">550</span>, <span style="color:#ae81ff">200</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">gbrTurret</span>, <span style="color:#ae81ff">400</span>, <span style="color:#ae81ff">450</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Mengatur pilihan tipeDrag pada masing-masing objek Gambar
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">gbrGeser</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;   <span style="color:#75715e">// Geser saat diklik
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">gbrRotasi</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;  <span style="color:#75715e">// Rotasi saat diklik
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">gbrFollow</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;  <span style="color:#75715e">// Geser otomatis tanpa klik
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">gbrTurret</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">4</span>;  <span style="color:#75715e">// Rotasi otomatis tanpa klik
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Fungsi utama update yang dijalankan BASIK di setiap frame
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Membersihkan kanvas setiap frame
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bersihkanLayar</span>();
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Menstempel/menggambar ulang objek ke kanvas
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">gbrGeser</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">gbrRotasi</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">gbrFollow</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">gbrTurret</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Event otomatis saat aksi drag dilepaskan
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">mouseSelesaiDrag</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">gbrGeser</span>.<span style="color:#a6e22e">diDrag</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// Logika ketika gbrGeser selesai diseret
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="breakdown-penjelasan-kode">Breakdown Penjelasan Kode</h3>
+<p>Berikut adalah penjelasan detail fungsi setiap baris perintah pada kode di atas:</p>
+<ul>
+<li><strong>mulai(800, 600);</strong>: Menginisialisasi kanvas BASIK dengan panjang 800 piksel dan lebar 600 piksel.</li>
+<li><strong>let gbrGeser = muatGambar(&ldquo;roket&rdquo;);</strong>: Memuat gambar <code>&quot;roket&quot;</code> dan menyimpannya ke dalam variabel sebagai objek <code>Gambar</code> interaktif.</li>
+<li><strong>posisiGambar(gbrGeser, 150, 200);</strong>: Menentukan titik koordinat awal X (150) dan Y (200) untuk gambar tersebut di kanvas.</li>
+<li><strong>gbrGeser.tipeDrag = 1;</strong>: Mengaktifkan mode drag geser berbasis klik. Gambar hanya akan berpindah posisi koordinatnya saat ditekan dan diseret oleh mouse.</li>
+<li><strong>gbrRotasi.tipeDrag = 2;</strong>: Mengaktifkan mode rotasi berbasis klik. Menyeret gambar ini akan mengubah sudut properti <code>rotasi</code> tanpa menggeser koordinat posisi.</li>
+<li><strong>gbrFollow.tipeDrag = 3;</strong>: Mengaktifkan mode geser tanpa klik. Gambar akan bergerak otomatis mengikuti posisi koordinat kursor mouse.</li>
+<li><strong>gbrTurret.tipeDrag = 4;</strong>: Mengaktifkan mode rotasi tanpa klik. Gambar akan otomatis berputar mengarahkan bagian depannya ke kursor mouse.</li>
+<li><strong>bersihkanLayar();</strong>: Membersihkan sisa jejak visual dari frame sebelumnya agar tampilan animasi tetap bersih.</li>
+<li><strong>stempel(gbrGeser);</strong>: Menggambar objek <code>Gambar</code> ke layar sesuai dengan koordinat <code>x</code>, <code>y</code>, dan <code>rotasi</code> terbarunya.</li>
+<li><strong>function update()</strong>: Fungsi siklus utama di BASIK yang terus dipanggil berulang kali untuk memperbarui logika dan visual layar.</li>
+</ul>
+<hr>
+<h3 id="kesimpulan">Kesimpulan</h3>
+<p>Fitur built-in drag pada BASIK menghilangkan kebutuhan menulis kode kalkulasi kursor yang rumit. Melalui properti <code>tipeDrag</code> (nilai 1 hingga 4) pada objek <code>Gambar</code>, Anda dapat dengan cepat memilih apakah gambar akan menggeser posisi atau memutar rotasi, baik dengan interaksi klik maupun secara otomatis mengekor kursor.</p>
+<hr>
+<h3 id="challenge-tantangan-praktik">Challenge (Tantangan Praktik)</h3>
+<p>Dapatkah Anda membuat mekanisme <strong>Papan Puzzle Sederhana</strong> memanfaatkan fitur ini?</p>
+<p>Cobalah muat 2 objek <code>Gambar</code> (misalnya <code>kunci</code> dan <code>gembok</code>). Atur <code>gbrKunci.tipeDrag = 1;</code>. Lalu di dalam fungsi event <code>mouseSelesaiDrag()</code>, gunakan fungsi <code>gambarTabrakan(gbrKunci, gbrGembok)</code> untuk memeriksa apakah kunci berhasil ditaruh tepat di atas gembok!</p>
+<p>🧩 Jika Anda ingin mencoba tantangan puzzle tersebut, saya bisa bantu buatkan contoh kode lengkap pendeteksi pencocokan posisi puzzle di BASIK.</p>
+
+
+	</div>
+</body>
+
+</html>
