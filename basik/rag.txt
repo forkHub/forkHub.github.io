@@ -678,7 +678,7 @@ Object `Gambar` memiliki property sebagai berikut:
 * **rotasi** (`number`): Rotasi (0 - 360)
 * **diDrag** (`boolean`): Apakah gambar sedang di-drag
 * **diTekan** / **ditekan** (`boolean`): Apakah gambar sedang ditekan oleh mouse/jari
-* **tipeDrag** (`number`): Tipe drag (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh, 4 = rotasi tanpa sentuh)
+* **tipeDrag** (`number`): Tipe drag (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh object gambar, 4 = rotasi tanpa sentuh object gambar)
 * **dimuat** (`boolean`): Apakah gambar sudah selesai dimuat
 * **frame** (`number`): Nomor frame aktif, bila gambar berupa animasi spritesheet
 * **panjangFrame** (`number`): Panjang dari tiap frame dalam animasi, bila gambar berupa animasi spritesheet
