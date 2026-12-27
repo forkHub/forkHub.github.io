@@ -41,6 +41,8 @@
   </url><url>
     <loc>/demo/drag_rotasi/</loc>
   </url><url>
+    <loc>/demo/geser_remote/</loc>
+  </url><url>
     <loc>/demo/gravitasi/</loc>
   </url><url>
     <loc>/demo/muat_image/</loc>
@@ -64,6 +66,8 @@
     <loc>/teknikal/api-doc-perintah/</loc>
   </url><url>
     <loc>/teknikal/drag/</loc>
+  </url><url>
+    <loc>/teknikal/event-handling/</loc>
   </url><url>
     <loc>/teknikal/objek-gambar/</loc>
   </url><url>

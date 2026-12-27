@@ -660,9 +660,9 @@ Membatasi sebuah nilai angka agar tetap berada dalam rentang minimum dan maksimu
  Returns: number  
  Nilai yang sudah dibatasi di antara `min` dan `max`.
  
- # Panduan Lengkap Fitur Built-in Drag Gambar di BASIK
+ # Built-in Drag Gambar di BASIK
 
-**Bottom Line Up Front (BLUF):** Framework **BASIK** menyediakan fasilitas penanganan *drag* bawaan (*built-in*) langsung pada objek `Gambar`, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti `tipeDrag` pada objek `Gambar`, gambar dapat menggeser posisinya atau memutar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.
+**BASIK** menyediakan fasilitas penanganan *drag* bawaan (*built-in*) langsung pada objek `Gambar`, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti `tipeDrag` pada objek `Gambar`, gambar dapat digeser posisinya atau diputar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.
 
 ---
 
@@ -692,17 +692,17 @@ Setiap objek `Gambar` di BASIK memiliki beberapa properti bawaan yang khusus men
 
 BASIK menyediakan **4 opsi nilai** untuk properti `tipeDrag` pada objek `Gambar`:
 
-#### 1. Mode Geser dengan Sentuhan (`tipeDrag = 1`)
-Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat `x` dan `y`) mengikuti pergerakan kursor mouse hanya ketika pengguna **mengklik dan menekan** gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur *drag and drop* elemen antarmuka (UI), *card game*, atau potongan *puzzle*.
+#### 1. Mode Geser (`tipeDrag = 1`)
+Pada mode ini, gambar akan berpindah lokasi (memperbarui koordinat `x` dan `y`) mengikuti pergerakan mouse hanya ketika pengguna **mengklik dan menekan** gambar tersebut. Mode ini merupakan pilihan standar untuk membuat fitur *drag and drop* elemen antarmuka (UI), *card game*, atau potongan *puzzle*.
 
-#### 2. Mode Rotasi dengan Sentuhan (`tipeDrag = 2`)
-Ketika `tipeDrag` diisi nilai `2`, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar diklik dan diseret, posisi koordinat `x` dan `y` gambar tetap diam, namun nilai properti `rotasi` gambar akan berputar mengikuti arah drag kursor. Mode ini cocok untuk membuat kemudi setir, pengatur volume (*knob*), atau roda keberuntungan.
+#### 2. Mode Rotasi  (`tipeDrag = 2`)
+Ketika `tipeDrag` diisi nilai `2`, perilaku interaksi berubah dari pergeseran posisi menjadi rotasi. Saat gambar di drag, posisi koordinat `x` dan `y` gambar tetap diam, namun nilai properti `rotasi` gambar akan berputar mengikuti arah drag mouse. Mode ini cocok untuk membuat kemudi setir, pengatur volume (*knob*), atau roda keberuntungan.
 
-#### 3. Mode Geser Tanpa Sentuh (`tipeDrag = 3`)
-Mode ini membuat objek gambar selalu berpindah mengikuti posisi kursor secara otomatis tanpa perlu diklik terlebih dahulu. Begitu aplikasi berjalan, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Mode ini ideal untuk kursor kustom atau objek pengejar (*follower*).
+#### 3. Mode Geser Tanpa tanpa menekan gambar (`tipeDrag = 3`)
+Mode ini membuat objek gambar selalu berpindah mengikuti perubahan posisi mouse saat mouse di drag. Begitu mouse di tekan dan di geser, gambar akan terikat dan mengekor pergerakan mouse di atas kanvas. Cocok untuk applikasi dimana kita bisa menggeser object tanpa harus memposisikan mouse di atas object.
 
-#### 4. Mode Rotasi Tanpa Sentuh (`tipeDrag = 4`)
-Nilai `tipeDrag = 4` membuat gambar selalu memutar sudut rotasinya menghadap ke kursor mouse secara *real-time* tanpa perlu mengklik gambar. Sudut gambar akan terus berputar mengikuti pergerakan kursor. Mode ini sangat cocok untuk meriam pertahanan (*turret*), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.
+#### 4. Mode Rotasi tanpa menekan gambar (`tipeDrag = 4`)
+Nilai `tipeDrag = 4` membuat gambar selalu berputar mengikuti pergerakan ke mouse saat mouse di drag. Sudut gambar akan terus berputar mengikuti pergerakan mouse. Mode ini sangat cocok untuk meriam pertahanan (*turret*), karakter penembak, atau mata karakter yang mengikuti penunjuk mouse.
 
 ---
 
@@ -712,7 +712,7 @@ Selain properti pada objek `Gambar`, BASIK menyediakan event handler otomatis da
 
 * **mouseMulaiDrag()**: Fungsi event otomatis yang dipanggil oleh BASIK ketika pengguna mulai menyeret mouse.
 * **mouseSelesaiDrag()**: Fungsi event otomatis yang dipanggil oleh BASIK saat pengguna melepaskan drag mouse.
-* **mouseDidrag()**: Mengembalikan nilai `true` jika kursor mouse sedang dalam kondisi diseret.
+* **mouseDidrag()**: Mengembalikan nilai `true` jika kursor mouse sedang dalam kondisi di drag.
 * **mouseDragX()**: Mengembalikan jarak pergeseran horizontal mouse dihitung dari titik awal drag.
 * **mouseDragY()**: Mengembalikan jarak pergeseran vertikal mouse dihitung dari titik awal drag.
 * **mouseDragAwalX()**: Mengembalikan koordinat X kursor mouse pada momen drag dimulai.
@@ -724,66 +724,10 @@ Selain properti pada objek `Gambar`, BASIK menyediakan event handler otomatis da
 
 Berikut contoh kode JavaScript lengkap menggunakan BASIK yang mendemonstrasikan keempat pilihan `tipeDrag` pada objek gambar:
 
-```javascript
-// Memulai aplikasi kanvas BASIK berukuran 800x600 piksel
-mulai(800, 600);
-
-// Memuat objek Gambar dari folder aset
-let gbrGeser = muatGambar("roket");
-let gbrRotasi = muatGambar("koin");
-let gbrFollow = muatGambar("bintang");
-let gbrTurret = muatGambar("panah");
-
-// Menentukan posisi awal masing-masing gambar di kanvas
-posisiGambar(gbrGeser, 150, 200);
-posisiGambar(gbrRotasi, 350, 200);
-posisiGambar(gbrFollow, 550, 200);
-posisiGambar(gbrTurret, 400, 450);
-
-// Mengatur pilihan tipeDrag pada masing-masing objek Gambar
-gbrGeser.tipeDrag = 1;   // Geser saat diklik
-gbrRotasi.tipeDrag = 2;  // Rotasi saat diklik
-gbrFollow.tipeDrag = 3;  // Geser otomatis tanpa klik
-gbrTurret.tipeDrag = 4;  // Rotasi otomatis tanpa klik
-
-// Fungsi utama update yang dijalankan BASIK di setiap frame
-function update() {
-    // Membersihkan kanvas setiap frame
-    bersihkanLayar();
-    
-    // Menstempel/menggambar ulang objek ke kanvas
-    stempel(gbrGeser);
-    stempel(gbrRotasi);
-    stempel(gbrFollow);
-    stempel(gbrTurret);
-}
-
-// Event otomatis saat aksi drag dilepaskan
-function mouseSelesaiDrag() {
-    if (gbrGeser.diDrag) {
-        // Logika ketika gbrGeser selesai diseret
-    }
-}
-```
-
----
-
-### Breakdown Penjelasan Kode
-
-Berikut adalah penjelasan detail fungsi setiap baris perintah pada kode di atas:
-
-* **mulai(800, 600);**: Menginisialisasi kanvas BASIK dengan panjang 800 piksel dan lebar 600 piksel.
-* **let gbrGeser = muatGambar("roket");**: Memuat gambar `"roket"` dan menyimpannya ke dalam variabel sebagai objek `Gambar` interaktif.
-* **posisiGambar(gbrGeser, 150, 200);**: Menentukan titik koordinat awal X (150) dan Y (200) untuk gambar tersebut di kanvas.
-* **gbrGeser.tipeDrag = 1;**: Mengaktifkan mode drag geser berbasis klik. Gambar hanya akan berpindah posisi koordinatnya saat ditekan dan diseret oleh mouse.
-* **gbrRotasi.tipeDrag = 2;**: Mengaktifkan mode rotasi berbasis klik. Menyeret gambar ini akan mengubah sudut properti `rotasi` tanpa menggeser koordinat posisi.
-* **gbrFollow.tipeDrag = 3;**: Mengaktifkan mode geser tanpa klik. Gambar akan bergerak otomatis mengikuti posisi koordinat kursor mouse.
-* **gbrTurret.tipeDrag = 4;**: Mengaktifkan mode rotasi tanpa klik. Gambar akan otomatis berputar mengarahkan bagian depannya ke kursor mouse.
-* **bersihkanLayar();**: Membersihkan sisa jejak visual dari frame sebelumnya agar tampilan animasi tetap bersih.
-* **stempel(gbrGeser);**: Menggambar objek `Gambar` ke layar sesuai dengan koordinat `x`, `y`, dan `rotasi` terbarunya.
-* **function update()**: Fungsi siklus utama di BASIK yang terus dipanggil berulang kali untuk memperbarui logika dan visual layar.
-
----
+- [geser] (/demo/drag)
+- [geser tanpa menekan gambar] (/demo/geser_remote)
+- [rotasi] (/demo/drag_rotasi)
+- [rotasi tanpa menekan gambar] (/demo/drag_remote)
 
 ### Kesimpulan
 
@@ -797,7 +741,118 @@ Dapatkah Anda membuat mekanisme **Papan Puzzle Sederhana** memanfaatkan fitur in
 
 Cobalah muat 2 objek `Gambar` (misalnya `kunci` dan `gembok`). Atur `gbrKunci.tipeDrag = 1;`. Lalu di dalam fungsi event `mouseSelesaiDrag()`, gunakan fungsi `gambarTabrakan(gbrKunci, gbrGembok)` untuk memeriksa apakah kunci berhasil ditaruh tepat di atas gembok!
 
-🧩 Jika Anda ingin mencoba tantangan puzzle tersebut, saya bisa bantu buatkan contoh kode lengkap pendeteksi pencocokan posisi puzzle di BASIK.[Beranda]({{< ref "/" >}})
+🧩 Jika Anda ingin mencoba tantangan puzzle tersebut, saya bisa bantu buatkan contoh kode lengkap pendeteksi pencocokan posisi puzzle di BASIK.# Panduan Penanganan Event di BASIK
+
+## 1. Konsep Dasar & Arsitektur Event
+**BASIK** menerapkan mekanisme penanganan *event* (*event handling*) yang disederhanakan untuk memudahkan pembuatan aplikasi 2D. Dibandingkan menggunakan penambah pendengar event (*event listener*) manual yang rumit, BASIK bekerja secara otomatis. 
+
+Ketika sebuah *event* terjadi (seperti klik mouse atau penekanan tombol keyboard), sistem BASIK secara otomatis mencari deklarasi fungsi *callback* yang sesuai di dalam kode program Anda dan langsung memanggilnya. Jika fungsi tersebut terdeklarasikan, instruksi di dalamnya akan dieksekusi seketika.
+
+## 2. Daftar Callback Event dan Pemanggil Data Input
+
+### Callback Event Bawaan
+BASIK menyediakan sejumlah fungsi *callback* bawaan yang dipanggil otomatis saat aksi tertentu dipicu oleh pengguna:
+* **Event Mouse & Touch:**
+  * `mouseDitekan`: Dipanggil saat tombol mouse mulai ditekan.
+  * `mouseDilepas`: Dipanggil saat tombol mouse mulai dilepaskan.
+  * `mouseGerak`: Dipanggil saat kursor mouse digerakkan di atas kanvas.
+  * `mouseDitap`: Dipanggil saat layar atau mouse di-*tap*.
+  * `mouseMulaiDrag`: Dipanggil tepat ketika aksi *drag* dimulai.
+  * `mouseSelesaiDrag`: Dipanggil ketika aksi *drag* dihentikan.
+* **Event Keyboard:**
+  * `keyboardDitekan`: Dipanggil saat ada tombol keyboard yang ditekan.
+  * `keyboardDilepas`: Dipanggil saat tombol keyboard dilepaskan.
+* **Event Sistem / Game Loop:**
+  * `update`: Dipanggil secara terus-menerus pada setiap pembaharuan aplikasi.
+
+### Pembaca Data Input Terpisah
+Informasi detail atau data numerik mengenai *event* diambil melalui fungsi pembantu terpisah:
+* **Posisi & Pergerakan Mouse:** `mouseX()` dan `mouseY()` mengembalikan posisi koordinat terkini kursor. `mouseGerakX()` dan `mouseGerakY()` memberikan besar pergerakan horizontal dan vertikal kursor.
+* **Status & Drag Mouse:** `mouseDitekan()` mengembalikan nilai *boolean* apakah mouse sedang ditahan. `mouseDidrag()` mengecek status *drag*, sementara `mouseDragX()` dan `mouseDragY()` mengukur pergeseran dari titik awal drag (`mouseDragAwalX()` dan `mouseDragAwalY()`).
+* **Status Keyboard:** `tombolDitahan(key)` mengecek apakah tombol spesifik sedang ditahan. `tombolEvent()` mengembalikan nilai *string* tombol terakhir yang memicu *event*.
+
+## 3. Penanganan Event & Interaksi pada Objek `Gambar`
+Selain *callback* global, objek `Gambar` yang dimuat menggunakan perintah `muatGambar()` memiliki properti interaktif internal untuk mendeteksi aksi pengguna:
+* **Properti Status Interaksi:** `diTekan` (atau `ditekan`) bernilai *true* jika objek gambar disentuh/ditekan. `diDrag` menandakan gambar sedang ditarik.
+* **Tipe Drag & Posisi Awal:** `tipeDrag` menentukan mode *drag* (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh, 4 = rotasi tanpa sentuh). Nilai koordinat awal *drag* tersimpan di `dragAwalX` dan `dragAwalY`.
+* **Deteksi Area & Kolisi:** `poinDidalamGambar(img, x, y)` mengecek apakah titik koordinat berada di dalam area objek gambar. Fungsi `gambarTabrakan(img1, img2)` mengecek terjadinya tabrakan antar-objek gambar.
+
+---
+
+## 4. Contoh Kode Program Interaktif Utuh
+
+Berikut adalah contoh program lengkap yang menampilkan interaksi stempel gambar, pembacaan tombol keyboard, serta animasi *update loop*:
+
+```javascript
+// Inisialisasi kanvas BASIK
+mulai(800, 600);
+
+let skor = 0;
+let posisiPemainX = 400;
+let posisiPemainY = 300;
+
+// Callback otomatis saat mouse ditekan
+function mouseDitekan() {
+  // Menstempel gambar roket di posisi klik mouse
+  stempel("roket", mouseX(), mouseY());
+  skor += 10;
+}
+
+// Callback otomatis saat tombol keyboard ditekan
+function keyboardDitekan() {
+  let tombol = tombolEvent();
+  tulis("Tombol ditekan: " + tombol, 20, 50);
+}
+
+// Loop pembaharuan utama aplikasi
+function update() {
+  // Membersihkan layar setiap frame
+  bl();
+
+  // Membaca input penahanan tombol keyboard untuk pergerakan
+  if (tombolDitahan("ArrowLeft")) {
+    posisiPemainX -= 5;
+  }
+  if (tombolDitahan("ArrowRight")) {
+    posisiPemainX += 5;
+  }
+
+  // Menampilkan informasi teks dan status mouse
+  tulis("Skor: " + skor, 20, 20);
+  tulis("Posisi Mouse X: " + mouseX() + ", Y: " + mouseY(), 20, 80);
+
+  // Menggambar pemain di posisi terbaru
+  stempel("roket", posisiPemainX, posisiPemainY);
+}
+```
+
+---
+
+## 5. Bedah Kode (Breakdown per Bagian)
+
+* **Inisialisasi (`mulai(800, 600)`)**: Perintah utama untuk membuka aplikasi BASIK dan menyiapkan kanvas berukuran 800x600 piksel.
+* **Fungsi `mouseDitekan()`**: Begitu tombol mouse ditekan, BASIK mendeteksi deklarasi ini dan langsung mengeksekusinya. Fungsi `stempel()` mencetak objek gambar di lokasi koordinat yang dibaca oleh `mouseX()` dan `mouseY()`.
+* **Fungsi `keyboardDitekan()`**: Dipanggil otomatis setiap kali ada tombol keyboard yang ditekan. Fungsi `tombolEvent()` mengambil data tombol tersebut untuk ditampilkan di layar melalui perintah `tulis()`.
+* **Fungsi `update()` & `bl()`**: Fungsi `update()` berjalan otomatis setiap *frame*. Pemanggilan `bl()` (singkatan dari `bersihkanLayar()`) memastikan layar dibersihkan terlebih dahulu agar tampilan gambar tidak bertumpuk.
+* **Pemeriksaan `tombolDitahan()`**: Di dalam *loop* `update()`, perintah `tombolDitahan("ArrowLeft")` memeriksa secara *real-time* apakah tombol panah sedang ditekan untuk memperbarui posisi objek.
+
+---
+
+## 6. Rangkuman Pembelajaran
+
+1. **Efisiensi Kode**: Anda tidak perlu memanggil pendaftaran pendengar event secara manual; cukup buat fungsi dengan nama standar seperti `mouseDitekan()` atau `keyboardDitekan()`.
+2. **Pemisahan Callback dan Data**: *Callback* berfungsi sebagai pemicu aksi (*trigger*), sedangkan detail nilai (seperti koordinat `mouseX()` atau nama tombol `tombolEvent()`) dibaca menggunakan fungsi pembantu terpisah.
+3. **Fleksibilitas Objek**: Selain *callback* global, setiap objek `Gambar` menyimpan status interaksinya sendiri seperti `diTekan` atau `diDrag`.
+
+---
+
+## 7. Tantangan Praktis (Hands-On Challenge)
+
+Cobalah modifikasi contoh kode di atas dengan menambahkan fitur berikut:
+1. **Efek Ubah Ukuran**: Saat gambar ditekan, ubah ukurannya menggunakan properti `panjang` dan `lebar` pada objek `Gambar`.
+2. **Deteksi Tabrakan**: Muat dua gambar menggunakan `muatGambar()` dan periksa apakah terjadi interaksi tabrakan menggunakan `gambarTabrakan(img1, img2)` di dalam fungsi `update()`.
+
+🎮 Ingin kita buatkan aplikasi atau gim simulasi interaktif sederhana langsung menggunakan kanvas BASIK ini?[Beranda]({{< ref "/" >}})
 
 # 📝 Gambar sebagai object
 

@@ -60,11 +60,19 @@ Mode yang dipakai: 1 bila ingin full-screen atau 0 bila ingin kanvas apa adanya.
   
     <section>
       <h2><a href="../teknikal/drag/"></a></h2>
-      <h1 id="panduan-lengkap-fitur-built-in-drag-gambar-di-basik">Panduan Lengkap Fitur Built-in Drag Gambar di BASIK</h1>
-<p><strong>Bottom Line Up Front (BLUF):</strong> Framework <strong>BASIK</strong> menyediakan fasilitas penanganan <em>drag</em> bawaan (<em>built-in</em>) langsung pada objek <code>Gambar</code>, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti <code>tipeDrag</code> pada objek <code>Gambar</code>, gambar dapat menggeser posisinya atau memutar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.</p>
+      <h1 id="built-in-drag-gambar-di-basik">Built-in Drag Gambar di BASIK</h1>
+<p><strong>BASIK</strong> menyediakan fasilitas penanganan <em>drag</em> bawaan (<em>built-in</em>) langsung pada objek <code>Gambar</code>, sehingga Anda tidak perlu menulis fungsi matematika penjejakan kursor yang rumit secara manual. Cukup dengan mengatur nilai properti <code>tipeDrag</code> pada objek <code>Gambar</code>, gambar dapat digeser posisinya atau diputar sudutnya secara otomatis saat berinteraksi dengan kursor mouse atau layar sentuh.</p>
 <hr>
 <h3 id="mengapa-fitur-built-in-drag-di-basik-sangat-membantu">Mengapa Fitur Built-in Drag di BASIK Sangat Membantu?</h3>
 <p>Saat membuat gim atau aplikasi interaktif 2D, interaksi menyeret (<em>drag and drop</em>) atau mengarahkan objek ke kursor merupakan fitur yang sangat sering digunakan. Jika dibangun secara manual dari awal, pengembang harus mencatat koordinat kursor saat klik dimulai, menghitung selisih pergerakan mouse setiap <em>frame</em>, dan memperbarui koordinat objek secara manual.</p>
+    </section>
+  
+    <section>
+      <h2><a href="../teknikal/event-handling/"></a></h2>
+      <h1 id="panduan-penanganan-event-di-basik">Panduan Penanganan Event di BASIK</h1>
+<h2 id="1-konsep-dasar--arsitektur-event">1. Konsep Dasar &amp; Arsitektur Event</h2>
+<p><strong>BASIK</strong> menerapkan mekanisme penanganan <em>event</em> (<em>event handling</em>) yang disederhanakan untuk memudahkan pembuatan aplikasi 2D. Dibandingkan menggunakan penambah pendengar event (<em>event listener</em>) manual yang rumit, BASIK bekerja secara otomatis.</p>
+<p>Ketika sebuah <em>event</em> terjadi (seperti klik mouse atau penekanan tombol keyboard), sistem BASIK secara otomatis mencari deklarasi fungsi <em>callback</em> yang sesuai di dalam kode program Anda dan langsung memanggilnya. Jika fungsi tersebut terdeklarasikan, instruksi di dalamnya akan dieksekusi seketika.</p>
     </section>
   
     <section>

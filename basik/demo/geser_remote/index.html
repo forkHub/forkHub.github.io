@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<p>Berikut adalah tutorial lengkap untuk memahami dan menjelaskan bagaimana menggeser sebuah gambar tanpa menekan gambar secara langsung dengan menggunakan <strong>BASIK</strong>. User bisa men-drag mouse di mana saja dan gambar akan mengikuti pergerakan mouse</p>
+<hr>
+<h3 id="1-kode-penuh">1. Kode Penuh</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>();
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">roket</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">muatGambar</span>(<span style="color:#e6db74">&#34;roket&#34;</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">posisiGambar</span>(<span style="color:#a6e22e">roket</span>, <span style="color:#ae81ff">400</span>, <span style="color:#ae81ff">300</span>);
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">roket</span>.<span style="color:#a6e22e">tipeDrag</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">3</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">stempel</span>(<span style="color:#a6e22e">roket</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Gerakkan roket dengan cara men-drag mouse di mana saja&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">20</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h3 id="2-gambaran-umum">2. Gambaran Umum</h3>
+<p>Kode di atas digunakan untuk menciptakan aplikasi interaktif sederhana di mana objek <strong>roket</strong> bergerak secara otomatis mengikuti pergerakan kursor <em>mouse</em> di layar canvas tanpa perlu menekan gambar secara langsung.</p>
+<hr>
+<h3 id="3-penjelasan-kode-per-bagian">3. Penjelasan Kode Per Bagian</h3>
+<h4 id="bagian-a-inisialisasi-dan-persiapan-objek">Bagian A: Inisialisasi dan Persiapan Objek</h4>
+<ol>
+<li>
+<p><strong><code>mulai();</code></strong>
+Perintah ini merupakan langkah pertama untuk menginisialisasi dan menjalankan aplikasi menggunakan BASIK. Perintah ini menyiapkan area <em>canvas</em> tempat seluruh grafik dan teks akan digambar.</p>
+</li>
+<li>
+<p><strong><code>let roket = muatGambar(&quot;roket&quot;);</code></strong>
+Perintah <code>muatGambar(&quot;roket&quot;)</code> memuat berkas gambar roket dari folder aset dan mengembalikannya dalam bentuk objek <code>Gambar</code>. Hasil pemuatan ini disimpan ke dalam variabel <code>roket</code> agar dapat diatur posisi dan perilakunya.</p>
+</li>
+<li>
+<p><strong><code>posisiGambar(roket, 400, 300);</code></strong>
+Fungsi ini menetapkan koordinat awal objek <code>roket</code> pada layar. Angka <code>400</code> menentukan posisi horizontal (X) dan angka <code>300</code> menentukan posisi vertikal (Y) di mana roket pertama kali ditempatkan.</p>
+</li>
+<li>
+<p><strong><code>roket.tipeDrag = 3;</code></strong>
+Setiap objek <code>Gambar</code> memiliki properti <code>tipeDrag</code> untuk menentukan cara interaksi dengan mouse. Mengatur nilai <code>tipeDrag</code> menjadi <code>3</code> mengaktifkan mode <strong>&ldquo;geser tanpa tekan gambar secara langsung&rdquo;</strong>, sehingga posisi roket otomatis mengikuti pergerakan <em>mouse</em> di mana saja pada layar tanpa pengguna perlu menekan gambar terlebih dahulu.</p>
+</li>
+</ol>
+<h4 id="bagian-b-animasi-dan-pembaruan-layar-game-loop">Bagian B: Animasi dan Pembaruan Layar (Game Loop)</h4>
+<ol>
+<li>
+<p><strong><code>function update() { ... }</code></strong>
+Fungsi <code>update()</code> adalah fungsi khusus bawaan BASIK yang secara otomatis dipanggil berulang kali (frame demi frame) untuk memperbarui tampilan aplikasi secara terus-menerus.</p>
+</li>
+<li>
+<p><strong><code>bl();</code></strong>
+Merupakan singkatan dari <code>bersihkanLayar()</code>. Fungsi ini bertugas membersihkan seluruh isi kanvas sebelum gambar baru dilukis pada <em>frame</em> tersebut. Tanpa pembersihan ini, pergerakan roket akan meninggalkan jejak visual bayangan di sepanjang jalur pergerakannya.</p>
+</li>
+<li>
+<p><strong><code>stempel(roket);</code></strong>
+Perintah ini menggambar ulang atau menempelkan objek <code>roket</code> ke kanvas sesuai dengan koordinat posisi terbarunya yang telah diperbarui oleh pergerakan <em>mouse</em>.</p>
+</li>
+<li>
+<p><strong><code>tulis(&quot;Gerakkan roket dengan cara menggeser mouse di mana saja&quot;, 10, 20);</code></strong>
+Fungsi <code>tulis()</code> menampilkan teks instruksi kepada pengguna di atas kanvas pada koordinat posisi X = 10 dan Y = 20.</p>
+</li>
+</ol>
+<hr>
+<h3 id="4-kesimpulan-pembelajaran">4. Kesimpulan Pembelajaran</h3>
+<p>Dari potongan kode ini, konsep dasar yang berhasil dipelajari meliputi:</p>
+<ol>
+<li><strong>Inisialisasi Aplikasi &amp; Aset:</strong> Menggunakan <code>mulai()</code> untuk menyiapkan kanvas dan <code>muatGambar()</code> untuk mengimpor gambar ke dalam variabel.</li>
+<li><strong>Manajemen Objek &amp; Interaksi:</strong> Mengatur koordinat dengan <code>posisiGambar()</code> serta mengubah perilaku kontrol input mouse melalui properti <code>tipeDrag = 3</code>.</li>
+<li><strong>Siklus Pembaruan Grafik (<em>Game Loop</em>):</strong> Memanfaatkan kombinasi <code>update()</code>, <code>bl()</code>, dan <code>stempel()</code> untuk menciptakan grafik animasi yang halus dan responsif.</li>
+</ol>
+<hr>
+<h3 id="5-tantangan-interaktif-challenge">5. Tantangan Interaktif (Challenge)</h3>
+<p>Untuk memperdalam pemahaman, cobalah modifikasi kode tersebut dengan tantangan berikut:</p>
+<ol>
+<li><strong>Ubah Pesan Teks:</strong> Ganti teks instruksi dalam fungsi <code>tulis()</code> dengan kalimat baru dan ubah posisinya ke bagian bawah layar (misalnya pada koordinat X = 10, Y = 550).</li>
+<li><strong>Eksperimen Tipe Drag:</strong> Ubah nilai <code>roket.tipeDrag = 3</code> menjadi <code>roket.tipeDrag = 1</code> (mode geser dengan klik), lalu amati perbedaan cara mengendalikan roket saat program dijalankan.</li>
+<li><strong>Tambah Objek Kedua:</strong> Tambahkan variabel gambar baru (misalnya <code>bintang</code>) menggunakan <code>muatGambar()</code>, atur posisinya, lalu tampilkan di dalam fungsi <code>update()</code> menggunakan <code>stempel()</code>.</li>
+</ol>
+
+
+	</div>
+</body>
+
+</html>

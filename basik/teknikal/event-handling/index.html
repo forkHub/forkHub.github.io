@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title> | Basik</title>
+
+<link rel="stylesheet" href="../../css/main.d282fce1c4f72edb15c6febc5cdd57de3e3dc9b5d9a30837443729486224107b.css">
+
+<script src="../../js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js"></script>
+
+	<meta name="viewport" content="width=device-width, user-scalable=no" />
+</head>
+
+<body>
+	<div class="container">
+		
+<h1 id="panduan-penanganan-event-di-basik">Panduan Penanganan Event di BASIK</h1>
+<h2 id="1-konsep-dasar--arsitektur-event">1. Konsep Dasar &amp; Arsitektur Event</h2>
+<p><strong>BASIK</strong> menerapkan mekanisme penanganan <em>event</em> (<em>event handling</em>) yang disederhanakan untuk memudahkan pembuatan aplikasi 2D. Dibandingkan menggunakan penambah pendengar event (<em>event listener</em>) manual yang rumit, BASIK bekerja secara otomatis.</p>
+<p>Ketika sebuah <em>event</em> terjadi (seperti klik mouse atau penekanan tombol keyboard), sistem BASIK secara otomatis mencari deklarasi fungsi <em>callback</em> yang sesuai di dalam kode program Anda dan langsung memanggilnya. Jika fungsi tersebut terdeklarasikan, instruksi di dalamnya akan dieksekusi seketika.</p>
+<h2 id="2-daftar-callback-event-dan-pemanggil-data-input">2. Daftar Callback Event dan Pemanggil Data Input</h2>
+<h3 id="callback-event-bawaan">Callback Event Bawaan</h3>
+<p>BASIK menyediakan sejumlah fungsi <em>callback</em> bawaan yang dipanggil otomatis saat aksi tertentu dipicu oleh pengguna:</p>
+<ul>
+<li><strong>Event Mouse &amp; Touch:</strong>
+<ul>
+<li><code>mouseDitekan</code>: Dipanggil saat tombol mouse mulai ditekan.</li>
+<li><code>mouseDilepas</code>: Dipanggil saat tombol mouse mulai dilepaskan.</li>
+<li><code>mouseGerak</code>: Dipanggil saat kursor mouse digerakkan di atas kanvas.</li>
+<li><code>mouseDitap</code>: Dipanggil saat layar atau mouse di-<em>tap</em>.</li>
+<li><code>mouseMulaiDrag</code>: Dipanggil tepat ketika aksi <em>drag</em> dimulai.</li>
+<li><code>mouseSelesaiDrag</code>: Dipanggil ketika aksi <em>drag</em> dihentikan.</li>
+</ul>
+</li>
+<li><strong>Event Keyboard:</strong>
+<ul>
+<li><code>keyboardDitekan</code>: Dipanggil saat ada tombol keyboard yang ditekan.</li>
+<li><code>keyboardDilepas</code>: Dipanggil saat tombol keyboard dilepaskan.</li>
+</ul>
+</li>
+<li><strong>Event Sistem / Game Loop:</strong>
+<ul>
+<li><code>update</code>: Dipanggil secara terus-menerus pada setiap pembaharuan aplikasi.</li>
+</ul>
+</li>
+</ul>
+<h3 id="pembaca-data-input-terpisah">Pembaca Data Input Terpisah</h3>
+<p>Informasi detail atau data numerik mengenai <em>event</em> diambil melalui fungsi pembantu terpisah:</p>
+<ul>
+<li><strong>Posisi &amp; Pergerakan Mouse:</strong> <code>mouseX()</code> dan <code>mouseY()</code> mengembalikan posisi koordinat terkini kursor. <code>mouseGerakX()</code> dan <code>mouseGerakY()</code> memberikan besar pergerakan horizontal dan vertikal kursor.</li>
+<li><strong>Status &amp; Drag Mouse:</strong> <code>mouseDitekan()</code> mengembalikan nilai <em>boolean</em> apakah mouse sedang ditahan. <code>mouseDidrag()</code> mengecek status <em>drag</em>, sementara <code>mouseDragX()</code> dan <code>mouseDragY()</code> mengukur pergeseran dari titik awal drag (<code>mouseDragAwalX()</code> dan <code>mouseDragAwalY()</code>).</li>
+<li><strong>Status Keyboard:</strong> <code>tombolDitahan(key)</code> mengecek apakah tombol spesifik sedang ditahan. <code>tombolEvent()</code> mengembalikan nilai <em>string</em> tombol terakhir yang memicu <em>event</em>.</li>
+</ul>
+<h2 id="3-penanganan-event--interaksi-pada-objek-gambar">3. Penanganan Event &amp; Interaksi pada Objek <code>Gambar</code></h2>
+<p>Selain <em>callback</em> global, objek <code>Gambar</code> yang dimuat menggunakan perintah <code>muatGambar()</code> memiliki properti interaktif internal untuk mendeteksi aksi pengguna:</p>
+<ul>
+<li><strong>Properti Status Interaksi:</strong> <code>diTekan</code> (atau <code>ditekan</code>) bernilai <em>true</em> jika objek gambar disentuh/ditekan. <code>diDrag</code> menandakan gambar sedang ditarik.</li>
+<li><strong>Tipe Drag &amp; Posisi Awal:</strong> <code>tipeDrag</code> menentukan mode <em>drag</em> (1 = geser, 2 = rotasi, 3 = geser tanpa sentuh, 4 = rotasi tanpa sentuh). Nilai koordinat awal <em>drag</em> tersimpan di <code>dragAwalX</code> dan <code>dragAwalY</code>.</li>
+<li><strong>Deteksi Area &amp; Kolisi:</strong> <code>poinDidalamGambar(img, x, y)</code> mengecek apakah titik koordinat berada di dalam area objek gambar. Fungsi <code>gambarTabrakan(img1, img2)</code> mengecek terjadinya tabrakan antar-objek gambar.</li>
+</ul>
+<hr>
+<h2 id="4-contoh-kode-program-interaktif-utuh">4. Contoh Kode Program Interaktif Utuh</h2>
+<p>Berikut adalah contoh program lengkap yang menampilkan interaksi stempel gambar, pembacaan tombol keyboard, serta animasi <em>update loop</em>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#75715e">// Inisialisasi kanvas BASIK
+</span></span></span><span style="display:flex;"><span><span style="color:#a6e22e">mulai</span>(<span style="color:#ae81ff">800</span>, <span style="color:#ae81ff">600</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">skor</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">posisiPemainX</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">400</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#a6e22e">posisiPemainY</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">300</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Callback otomatis saat mouse ditekan
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">mouseDitekan</span>() {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Menstempel gambar roket di posisi klik mouse
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stempel</span>(<span style="color:#e6db74">&#34;roket&#34;</span>, <span style="color:#a6e22e">mouseX</span>(), <span style="color:#a6e22e">mouseY</span>());
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">skor</span> <span style="color:#f92672">+=</span> <span style="color:#ae81ff">10</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Callback otomatis saat tombol keyboard ditekan
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">keyboardDitekan</span>() {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> <span style="color:#a6e22e">tombol</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">tombolEvent</span>();
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Tombol ditekan: &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">tombol</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">50</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Loop pembaharuan utama aplikasi
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">function</span> <span style="color:#a6e22e">update</span>() {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Membersihkan layar setiap frame
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">bl</span>();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Membaca input penahanan tombol keyboard untuk pergerakan
+</span></span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowLeft&#34;</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">posisiPemainX</span> <span style="color:#f92672">-=</span> <span style="color:#ae81ff">5</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">tombolDitahan</span>(<span style="color:#e6db74">&#34;ArrowRight&#34;</span>)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">posisiPemainX</span> <span style="color:#f92672">+=</span> <span style="color:#ae81ff">5</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Menampilkan informasi teks dan status mouse
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Skor: &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">skor</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">20</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">tulis</span>(<span style="color:#e6db74">&#34;Posisi Mouse X: &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">mouseX</span>() <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34;, Y: &#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">mouseY</span>(), <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">80</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Menggambar pemain di posisi terbaru
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">stempel</span>(<span style="color:#e6db74">&#34;roket&#34;</span>, <span style="color:#a6e22e">posisiPemainX</span>, <span style="color:#a6e22e">posisiPemainY</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><hr>
+<h2 id="5-bedah-kode-breakdown-per-bagian">5. Bedah Kode (Breakdown per Bagian)</h2>
+<ul>
+<li><strong>Inisialisasi (<code>mulai(800, 600)</code>)</strong>: Perintah utama untuk membuka aplikasi BASIK dan menyiapkan kanvas berukuran 800x600 piksel.</li>
+<li><strong>Fungsi <code>mouseDitekan()</code></strong>: Begitu tombol mouse ditekan, BASIK mendeteksi deklarasi ini dan langsung mengeksekusinya. Fungsi <code>stempel()</code> mencetak objek gambar di lokasi koordinat yang dibaca oleh <code>mouseX()</code> dan <code>mouseY()</code>.</li>
+<li><strong>Fungsi <code>keyboardDitekan()</code></strong>: Dipanggil otomatis setiap kali ada tombol keyboard yang ditekan. Fungsi <code>tombolEvent()</code> mengambil data tombol tersebut untuk ditampilkan di layar melalui perintah <code>tulis()</code>.</li>
+<li><strong>Fungsi <code>update()</code> &amp; <code>bl()</code></strong>: Fungsi <code>update()</code> berjalan otomatis setiap <em>frame</em>. Pemanggilan <code>bl()</code> (singkatan dari <code>bersihkanLayar()</code>) memastikan layar dibersihkan terlebih dahulu agar tampilan gambar tidak bertumpuk.</li>
+<li><strong>Pemeriksaan <code>tombolDitahan()</code></strong>: Di dalam <em>loop</em> <code>update()</code>, perintah <code>tombolDitahan(&quot;ArrowLeft&quot;)</code> memeriksa secara <em>real-time</em> apakah tombol panah sedang ditekan untuk memperbarui posisi objek.</li>
+</ul>
+<hr>
+<h2 id="6-rangkuman-pembelajaran">6. Rangkuman Pembelajaran</h2>
+<ol>
+<li><strong>Efisiensi Kode</strong>: Anda tidak perlu memanggil pendaftaran pendengar event secara manual; cukup buat fungsi dengan nama standar seperti <code>mouseDitekan()</code> atau <code>keyboardDitekan()</code>.</li>
+<li><strong>Pemisahan Callback dan Data</strong>: <em>Callback</em> berfungsi sebagai pemicu aksi (<em>trigger</em>), sedangkan detail nilai (seperti koordinat <code>mouseX()</code> atau nama tombol <code>tombolEvent()</code>) dibaca menggunakan fungsi pembantu terpisah.</li>
+<li><strong>Fleksibilitas Objek</strong>: Selain <em>callback</em> global, setiap objek <code>Gambar</code> menyimpan status interaksinya sendiri seperti <code>diTekan</code> atau <code>diDrag</code>.</li>
+</ol>
+<hr>
+<h2 id="7-tantangan-praktis-hands-on-challenge">7. Tantangan Praktis (Hands-On Challenge)</h2>
+<p>Cobalah modifikasi contoh kode di atas dengan menambahkan fitur berikut:</p>
+<ol>
+<li><strong>Efek Ubah Ukuran</strong>: Saat gambar ditekan, ubah ukurannya menggunakan properti <code>panjang</code> dan <code>lebar</code> pada objek <code>Gambar</code>.</li>
+<li><strong>Deteksi Tabrakan</strong>: Muat dua gambar menggunakan <code>muatGambar()</code> dan periksa apakah terjadi interaksi tabrakan menggunakan <code>gambarTabrakan(img1, img2)</code> di dalam fungsi <code>update()</code>.</li>
+</ol>
+<p>🎮 Ingin kita buatkan aplikasi atau gim simulasi interaktif sederhana langsung menggunakan kanvas BASIK ini?</p>
+
+
+	</div>
+</body>
+
+</html>
